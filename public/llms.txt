@@ -1,0 +1,24 @@
+# Is this brand Indian?
+
+> A free, static website at https://indian-brands.pages.dev that answers two separate questions about brands people use in India: is the company that finally owns the brand Indian, and does a source say the product is made in India.
+
+## What the data says
+
+- Indian-owned: the owning company's head office is in India and Indians hold the majority (a family, group, cooperative or government), shown by a source link on the company row.
+- Foreign-owned: the final owner is a foreign company, even when the brand started in India or is made in India.
+- Indian, widely held: based in India with no controlling owner named in the source.
+- Unknown: the source does not settle it, or ownership is split.
+- Made in India is a separate note, shown only where a source says the product is made in India. No note means no source yet, not "imported".
+- Every brand and company row has at least one https source link and a last-checked date. Ownership changes (acquisitions, demergers) carry the year of the change.
+
+## Data files
+
+- [brands.json](https://indian-brands.pages.dev/data/brands.json): one row per brand (name, aliases, category, owning company, made-in-India level, sources, last checked).
+- [companies.json](https://indian-brands.pages.dev/data/companies.json): one row per owning company (ownership, head office, who controls it, sources).
+- [categories.json](https://indian-brands.pages.dev/data/categories.json): category ids and names.
+- [How we decide](https://indian-brands.pages.dev/about.html): the rules in full.
+
+## Source and corrections
+
+- Code and data: https://github.com/muraliprasanth/indian-brands (MIT licence). Corrections need one source link per claim; see CONTRIBUTING.md in the repository.
+- The site does not rate quality, price, ethics or safety, and is not affiliated with any brand listed.
