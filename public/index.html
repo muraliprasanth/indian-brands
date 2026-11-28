@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indian Brands: is this brand Indian?</title>
+<meta name="description" content="Search the brands Indians use every day, from toothbrush to cars, and see who owns each one, whether the owner is Indian, and whether it is made in India. Every row has a source.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+<script src="site-feedback.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#results">Skip to results</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brandmark" href="./" aria-label="Indian Brands home">
+      <span class="chakra" aria-hidden="true"></span>
+      <span>Indian Brands</span>
+    </a>
+    <nav aria-label="Site">
+      <a href="about.html">How we decide</a>
+      <a href="https://github.com/muraliprasanth/indian-brands" rel="noopener">Fix a row</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" aria-labelledby="h-title">
+    <h1 id="h-title">Is this brand Indian?</h1>
+    <p class="lede">Type a brand you use. See who owns it, whether the owner is Indian, and whether it is made in India.</p>
+    <form id="search-form" role="search" autocomplete="off">
+      <label class="sr" for="q">Search brands, companies or products</label>
+      <div class="searchbox">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="q" name="q" type="search" inputmode="search" enterkeyhint="search" placeholder="Try Colgate, Amul, Royal Enfield, Flipkart" spellcheck="false" autocapitalize="off">
+      </div>
+    </form>
+  </section>
+
+  <section class="filters" aria-label="Filters">
+    <fieldset class="seg" id="own-filter">
+      <legend>Owner</legend>
+      <label><input type="radio" name="own" value="" checked><span>All</span></label>
+      <label><input type="radio" name="own" value="indian"><span>Indian-owned</span></label>
+      <label><input type="radio" name="own" value="widely_held"><span>Indian, widely held</span></label>
+      <label><input type="radio" name="own" value="foreign"><span>Foreign-owned</span></label>
+      <label><input type="radio" name="own" value="unknown"><span>Unknown</span></label>
+    </fieldset>
+    <div class="selects">
+      <label>Category
+        <select id="cat"><option value="">All categories</option></select>
+      </label>
+      <label>Made in India note
+        <select id="mii">
+          <option value="">Any</option>
+          <option value="100">100% made in India</option>
+          <option value="51">51% or more</option>
+          <option value="partial">Made in India, share not given</option>
+          <option value="no">Not made in India</option>
+        </select>
+      </label>
+      <button type="button" id="reset" class="linkbtn">Clear filters</button>
+    </div>
+  </section>
+
+  <p id="count" class="count" role="status" aria-live="polite">Loading brands…</p>
+  <noscript><p class="notice">This page needs JavaScript to search. The full data is in <a href="data/brands.json">data/brands.json</a> and <a href="data/companies.json">data/companies.json</a>.</p></noscript>
+
+  <ul id="results" class="cards" tabindex="-1" aria-label="Brands"></ul>
+  <div class="more"><button type="button" id="more" hidden>Show more</button></div>
+
+  <section class="say" data-feedback-site="indian-brands" aria-label="Wanna say something?"></section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Every row links to its source. Ownership changes, so check the "last checked" date. Found a mistake? <a href="https://github.com/muraliprasanth/indian-brands/blob/main/CONTRIBUTING.md" rel="noopener">Send a fix</a>.</p>
+    <p class="small">Not affiliated with any brand listed. Data under <a href="https://github.com/muraliprasanth/indian-brands/blob/main/LICENSE" rel="noopener">MIT licence</a>. <a href="about.html">How we decide</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
