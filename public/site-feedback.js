@@ -25,7 +25,7 @@
     var summary = el("summary", { textContent: "Wanna say something?" });
     var form = el("form", { noValidate: true });
     var id = "site-feedback-text-" + site;
-    var label = el("label", { htmlFor: id, textContent: "A brand that is missing, a row that looks wrong, or anything else. Anonymous, text only, no links. To send a source, use the GitHub link at the top." });
+    var label = el("label", { htmlFor: id, textContent: "A brand that is missing, a row that looks wrong, or anything else. Anonymous, text only, no links. For a correction, name the source (publisher and page title)." });
     var text = el("textarea", { id: id, name: "text", rows: 4, maxLength: MAX, required: true });
     /* a trap field that people never see; bots fill it in */
     var trap = el("input", { type: "text", name: "website", tabIndex: -1, autocomplete: "off", className: "trap" });

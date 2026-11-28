@@ -6,6 +6,8 @@
 <title>How we decide · Indian Brands</title>
 <meta name="description" content="The rules this site uses to say a brand is Indian-owned and how much of it is made in India, where the data comes from, and what it cannot tell you.">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f5f7">
+<script src="theme.js"></script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -19,7 +21,8 @@
     </a>
     <nav aria-label="Site">
       <a href="./">Search</a>
-      <a href="https://github.com/muraliprasanth/indian-brands" rel="noopener">Fix a row</a>
+      <a href="./#say">Fix a row</a>
+      <button type="button" id="theme" class="tool">Dark</button>
     </nav>
   </div>
 </header>
@@ -68,13 +71,13 @@
   </ul>
 
   <h2>Fix or add a brand</h2>
-  <p>The data lives in two plain files, <a href="data/brands.json">brands.json</a> and <a href="data/companies.json">companies.json</a>. To correct a row or add a brand, follow the steps in <a href="https://github.com/muraliprasanth/indian-brands/blob/main/CONTRIBUTING.md" rel="noopener">CONTRIBUTING.md</a>. You need one source link for each claim.</p>
+  <p>The data lives in two plain files, <a href="data/brands.json">brands.json</a> and <a href="data/companies.json">companies.json</a>. To correct a row or add a brand, use the <a href="./#say">Wanna say something?</a> box on the search page and name one source for each claim (publisher and page title).</p>
   <p class="small">This site is not affiliated with, sponsored by, or endorsed by any brand or company listed. Brand names belong to their owners.</p>
 </main>
 
 <footer class="foot">
   <div class="wrap">
-    <p class="small"><a href="./">Back to search</a> · <a href="https://github.com/muraliprasanth/indian-brands" rel="noopener">Source on GitHub</a> · MIT licence</p>
+    <p class="small"><a href="./">Back to search</a> · MIT licence</p>
   </div>
 </footer>
 </body>

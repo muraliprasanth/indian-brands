@@ -6,8 +6,8 @@
 <title>Indian Brands: is this brand Indian?</title>
 <meta name="description" content="Search the brands Indians use every day, from toothbrush to cars, and see who owns each one, whether the owner is Indian, and whether it is made in India. Every row has a source.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f5f7">
+<script src="theme.js"></script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
@@ -23,7 +23,8 @@
     </a>
     <nav aria-label="Site">
       <a href="about.html">How we decide</a>
-      <a href="https://github.com/muraliprasanth/indian-brands" rel="noopener">Fix a row</a>
+      <a href="#say">Fix a row</a>
+      <button type="button" id="theme" class="tool">Dark</button>
     </nav>
   </div>
 </header>
@@ -73,13 +74,13 @@
   <ul id="results" class="cards" tabindex="-1" aria-label="Brands"></ul>
   <div class="more"><button type="button" id="more" hidden>Show more</button></div>
 
-  <section class="say" data-feedback-site="indian-brands" aria-label="Wanna say something?"></section>
+  <section class="say" id="say" data-feedback-site="indian-brands" aria-label="Wanna say something?"></section>
 </main>
 
 <footer class="foot">
   <div class="wrap">
-    <p>Every row links to its source. Ownership changes, so check the "last checked" date. Found a mistake? <a href="https://github.com/muraliprasanth/indian-brands/blob/main/CONTRIBUTING.md" rel="noopener">Send a fix</a>.</p>
-    <p class="small">Not affiliated with any brand listed. Data under <a href="https://github.com/muraliprasanth/indian-brands/blob/main/LICENSE" rel="noopener">MIT licence</a>. <a href="about.html">How we decide</a>.</p>
+    <p>Every row links to its source. Ownership changes, so check the "last checked" date. Found a mistake? <a href="#say">Tell us in the box above</a> and name your source.</p>
+    <p class="small">Not affiliated with any brand listed. Data under the MIT licence. <a href="about.html">How we decide</a>.</p>
   </div>
 </footer>
 </body>

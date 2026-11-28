@@ -20,5 +20,5 @@
 
 ## Source and corrections
 
-- Code and data: https://github.com/muraliprasanth/indian-brands (MIT licence). Corrections need one source link per claim; see CONTRIBUTING.md in the repository.
+- Data under the MIT licence. Corrections go through the "Wanna say something?" box on the home page and need one named source per claim.
 - The site does not rate quality, price, ethics or safety, and is not affiliated with any brand listed.
