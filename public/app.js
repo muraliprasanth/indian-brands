@@ -21,6 +21,19 @@
 
   var MII_SHOWN = { '100': true, '51': true, partial: true, no: true };
 
+  /* Rows are rechecked every 6 months; a row not checked for more than 180 days is flagged. */
+  var RECHECK_DAYS = 180;
+  var DAY_MS = 86400000;
+  var HOSTS = {
+    'bseindia.com': 'BSE filing', 'nseindia.com': 'NSE filing', 'sebi.gov.in': 'SEBI',
+    'sec.gov': 'US SEC filing', 'rbi.org.in': 'RBI'
+  };
+
+  function daysSince(text) {
+    var t = Date.parse(String(text || '') + 'T00:00:00Z');
+    return isNaN(t) ? 0 : Math.floor((Date.now() - t) / DAY_MS);
+  }
+
   var state = { q: '', cat: '', own: '', mii: '', shown: PAGE };
   var rows = [];
   var catName = {};
@@ -146,7 +159,8 @@
       if (/wikipedia\.org$/.test(host)) {
         return 'Wikipedia: ' + decodeURIComponent(u.pathname.replace(/^\/wiki\//, '')).replace(/_/g, ' ');
       }
-      return host;
+      var base = host.split('.').slice(-2).join('.');
+      return HOSTS[host] || HOSTS[base] || host;
     } catch (e) { return url; }
   }
 
@@ -185,6 +199,11 @@
     if (MII_SHOWN[r.made_in_india]) {
       badges.appendChild(el('span', 'badge mii-' + r.made_in_india, MII_LABEL[r.made_in_india]));
     }
+    if (r.due) {
+      var due = el('span', 'badge due', 'Due for recheck');
+      due.title = 'Not checked for more than ' + RECHECK_DAYS + ' days. Follow the source before you rely on it.';
+      badges.appendChild(due);
+    }
     li.appendChild(badges);
 
     var dl = el('dl', 'facts');
@@ -192,7 +211,8 @@
     fact(dl, 'Controlled by', r.c.controlled_by);
     fact(dl, 'Head office', r.c.hq);
     fact(dl, 'Brand origin', r.origin);
-    fact(dl, 'Last checked', r.last_checked);
+    fact(dl, 'Ownership as of', r.c.as_of);
+    fact(dl, 'Last checked', r.checked);
     li.appendChild(dl);
 
     if (r.note) { li.appendChild(el('p', 'note', r.note)); }
@@ -282,7 +302,10 @@
       var words = nameWords.concat(fCompany.split(' '));
       return {
         name: b.name, category: b.category, made_in_india: b.made_in_india, origin: b.origin || '',
-        note: b.note || '', sources: b.sources || [], last_checked: b.last_checked, c: c,
+        note: b.note || '', sources: b.sources || [], c: c,
+        /* the older of the brand and owner dates, so a card never looks fresher than its oldest part */
+        checked: b.last_checked < c.last_checked ? b.last_checked : c.last_checked,
+        due: daysSince(b.last_checked) > RECHECK_DAYS || daysSince(c.last_checked) > RECHECK_DAYS,
         ownership: c.ownership, fName: fName, fAliases: fAliases, nameWords: nameWords, words: words,
         hay: [fName, fAliases.join(' '), fCompany, fold(c.controlled_by), fold(catName[b.category])].join(' ')
       };

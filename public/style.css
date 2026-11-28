@@ -164,6 +164,7 @@ select {
 .badge.own-indian, .badge.mii-100, .badge.mii-51 { background: var(--ok-bg); color: var(--ok-ink); }
 .badge.own-foreign, .badge.mii-no { background: var(--no-bg); color: var(--no-ink); }
 .badge.own-widely_held, .badge.mii-partial { background: var(--mid-bg); color: var(--mid-ink); }
+.badge.due { background: var(--unk-bg); color: var(--unk-ink); border: 1px dashed var(--ink-2); }
 .badge.mii-partial, .badge.mii-unknown, .badge.mii-na, .badge.mii-100, .badge.mii-51, .badge.mii-no { font-weight: 600; }
 
 .facts { margin: 0; display: grid; gap: 4px; font-size: 15px; }
