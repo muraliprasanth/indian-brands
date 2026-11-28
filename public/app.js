@@ -7,7 +7,7 @@
     indian: 'Indian-owned',
     foreign: 'Foreign-owned',
     widely_held: 'Indian, widely held',
-    unknown: 'Ownership unknown'
+    unknown: 'Owner: don\'t know'
   };
   var OWN_MARK = { indian: '✓', foreign: '✕', widely_held: '◐', unknown: '?' };
   var MII_LABEL = {
@@ -15,7 +15,7 @@
     '51': '51% or more made in India',
     partial: 'Made in India, share not given',
     no: 'Not made in India',
-    unknown: 'Made in India: unknown',
+    unknown: 'Made in India: don\'t know',
     na: 'Service (not a made product)'
   };
 

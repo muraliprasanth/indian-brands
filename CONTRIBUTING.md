@@ -1,7 +1,7 @@
 # Fix a row or add a brand
 
 Thank you for helping. The one rule that matters: **every claim needs a source link. Never guess.**
-If you cannot find a source, write `unknown`. A row without a source is rejected by an automatic check.
+If you cannot find a source, write `unknown` (the site shows it as "Don't know"). A row without a source is rejected by an automatic check.
 
 ## Where the data is
 
@@ -20,13 +20,13 @@ Each row is one line, so a change shows up as a one-line diff.
    - `indian`: head office in India **and** Indians hold the majority (a family, a group, a cooperative, the government).
    - `foreign`: finally owned by a foreign company. This includes Indian-listed subsidiaries such as Hindustan Unilever, and Indian-born brands that were sold, such as Thums Up.
    - `widely_held`: based in India with no controlling owner, and the source does not prove an Indian majority.
-   - `unknown`: the source does not settle it, or the holding is split.
+   - `unknown` (shown as "Don't know"): the source does not settle it, or the holding is split.
 2. **Made in India (`made_in_india` on the brand row)**
    - `100`: the source says it is produced in India from Indian inputs.
    - `51`: the source gives a share of 51% or more.
    - `partial`: the source confirms it is made in India but gives no percentage.
    - `no`: the source says it is imported.
-   - `unknown`: no source yet. Use this freely.
+   - `unknown` (shown as "Don't know"): no source yet. Use this freely.
    - `na`: a service (bank, app, airline, shop).
 
 The brand follows its **final owner**. Put the brand under the company that finally owns it, not under the
