@@ -10,11 +10,12 @@
 - Unknown: the source does not settle it, or ownership is split.
 - Made in India is a separate note, shown only where a source says the product is made in India. No note means no source yet, not "imported".
 - Every brand and company row has at least one https source link and a last-checked date. Ownership changes (acquisitions, demergers) carry the year of the change.
+- Rows that were checked against a filing also carry `as_of`, the date the filing describes. Rows are rechecked every 6 months; a row last checked more than 180 days ago is shown as "Due for recheck".
 
 ## Data files
 
 - [brands.json](https://indian-brands.pages.dev/data/brands.json): one row per brand (name, aliases, category, owning company, made-in-India level, sources, last checked).
-- [companies.json](https://indian-brands.pages.dev/data/companies.json): one row per owning company (ownership, head office, who controls it, sources).
+- [companies.json](https://indian-brands.pages.dev/data/companies.json): one row per owning company (ownership, head office, who controls it, sources, as of, last checked).
 - [categories.json](https://indian-brands.pages.dev/data/categories.json): category ids and names.
 - [How we decide](https://indian-brands.pages.dev/about.html): the rules in full.
 
