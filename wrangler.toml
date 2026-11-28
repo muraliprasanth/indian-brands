@@ -1,0 +1,4 @@
+# Cloudflare Pages (free plan). Static files only; there is no build step.
+name = "indian-brands"
+pages_build_output_dir = "public"
+compatibility_date = "2026-11-01"
