@@ -103,6 +103,28 @@ class ValidateTest(unittest.TestCase):
         data["companies"].append(extra)
         self.assertFails(run(data), "no brand uses this company")
 
+    def test_as_of_date_passes(self):
+        self.assertEqual(self.changed("companies", as_of="2026-09-30"), [])
+
+    def test_impossible_as_of_fails(self):
+        self.assertFails(self.changed("companies", as_of="2026-09-31"), "not a real date")
+
+    def test_future_as_of_fails(self):
+        self.assertFails(self.changed("brands", as_of="2027-01-01"), "in the future")
+
+    def test_as_of_after_last_checked_fails(self):
+        self.assertFails(self.changed("companies", as_of="2026-11-27", last_checked="2026-11-01"), "later than last_checked")
+
+    def test_due_for_recheck_after_180_days(self):
+        rows = [{"id": "old", "last_checked": "2026-05-30"}, {"id": "edge", "last_checked": "2026-05-31"},
+                {"id": "new", "last_checked": "2026-11-27"}]
+        self.assertEqual(validate.due_for_recheck(rows, TODAY), ["old"])
+
+    def test_stale_rows_are_a_note_not_an_error(self):
+        data = copy.deepcopy(GOOD)
+        data["brands"][0]["last_checked"] = "2025-01-01"
+        self.assertEqual(run(data), [])
+
     def test_broken_json_fails(self):
         with tempfile.TemporaryDirectory() as folder:
             for name in ("brands", "companies", "categories"):

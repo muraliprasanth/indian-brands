@@ -8,7 +8,10 @@ Rules:
   * every brand and every company has at least one https source;
   * ids are unique; a brand points to a company and a category that exist;
   * every company is used by at least one brand;
-  * dates are real dates and not in the future.
+  * dates are real dates and not in the future; `as_of` is not later than `last_checked`.
+
+It also lists rows due for recheck (last_checked older than 180 days). That is a note, not an error:
+rows are rechecked every 6 months.
 
 Only the Python standard library is used, so it runs anywhere without installing anything.
 """
@@ -21,6 +24,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TYPES = {"string": str, "array": list, "object": dict}
+RECHECK_DAYS = 180
 
 
 def load(path, errors):
@@ -74,17 +78,42 @@ def check_row(row, schema, where, errors):
         check_value(value, props[key], "%s.%s" % (where, key), errors)
 
 
-def check_date(row, where, today, errors):
-    text = row.get("last_checked")
+def parse_day(row, key, where, today, errors):
+    """Return the date in row[key], or None. Adds an error for an impossible or future date."""
+    text = row.get(key)
     if not isinstance(text, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
-        return
+        return None
     try:
         day = datetime.date.fromisoformat(text)
     except ValueError:
-        errors.append("%s.last_checked: '%s' is not a real date" % (where, text))
-        return
+        errors.append("%s.%s: '%s' is not a real date" % (where, key, text))
+        return None
     if day > today + datetime.timedelta(days=1):
-        errors.append("%s.last_checked: '%s' is in the future" % (where, text))
+        errors.append("%s.%s: '%s' is in the future" % (where, key, text))
+        return None
+    return day
+
+
+def check_date(row, where, today, errors):
+    checked = parse_day(row, "last_checked", where, today, errors)
+    as_of = parse_day(row, "as_of", where, today, errors)
+    if checked and as_of and as_of > checked:
+        errors.append("%s.as_of: '%s' is later than last_checked '%s'" % (where, row["as_of"], row["last_checked"]))
+
+
+def due_for_recheck(rows, today, days=RECHECK_DAYS):
+    """Ids of rows whose last_checked is more than `days` days before `today`."""
+    due = []
+    for row in rows:
+        if not isinstance(row, dict) or not isinstance(row.get("last_checked"), str):
+            continue
+        try:
+            day = datetime.date.fromisoformat(row["last_checked"])
+        except ValueError:
+            continue
+        if (today - day).days > days:
+            due.append(row.get("id", "?"))
+    return due
 
 
 def unique_ids(rows, label, errors):
@@ -152,6 +181,7 @@ def validate(data_dir, schema_dir, today=None):
         "brands": len(brands),
         "companies": len(companies),
         "categories": len(categories),
+        "due": due_for_recheck(companies, today) + due_for_recheck(brands, today),
     }
     return errors, summary
 
@@ -168,6 +198,9 @@ def main(argv=None):
         print("\n%d problem(s). Fix them and run this again." % len(errors))
         return 1
     print("OK: %(brands)d brands, %(companies)d companies, %(categories)d categories. Every row has a source." % summary)
+    if summary["due"]:
+        print("NOTE: %d row(s) not checked for more than %d days, due for recheck: %s"
+              % (len(summary["due"]), RECHECK_DAYS, ", ".join(summary["due"])))
     return 0
 
 
