@@ -6,7 +6,8 @@
 <title>How we decide · Indian Brands</title>
 <meta name="description" content="The rules this site uses to say a brand is Indian-owned and how much of it is made in India, where the data comes from, and what it cannot tell you.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f5f5f7">
+<meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
 <script src="theme.js"></script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -16,45 +17,73 @@
 <header class="top">
   <div class="wrap top-row">
     <a class="brandmark" href="./" aria-label="Indian Brands home">
-      <span class="chakra" aria-hidden="true"></span>
+      <svg class="logo" aria-hidden="true" viewBox="0 0 32 32" width="28" height="28"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor"/><circle class="g" cx="14" cy="14" r="6.5" fill="none" stroke-width="2.6"/><path class="g" d="m19 19 6 6" stroke-width="2.6" stroke-linecap="round"/></svg>
       <span>Indian Brands</span>
     </a>
     <nav aria-label="Site">
       <a href="./">Search</a>
+      <a href="about.html" aria-current="page" class="hide-sm">How we decide</a>
       <a href="./#say">Fix a row</a>
-      <button type="button" id="theme" class="tool">Dark</button>
+      <button type="button" id="theme" class="tool">
+        <svg class="to-dark" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="to-light" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span class="theme-label">Dark</span>
+      </button>
     </nav>
   </div>
 </header>
 
 <main id="main" class="wrap prose">
+  <p class="kicker">The rules</p>
   <h1>How we decide</h1>
-  <p>This site answers two separate questions about a brand. They are kept apart on purpose, because a product can be made in India by a foreign company, and an Indian company can own a brand made abroad.</p>
+  <p class="lede">This site answers two separate questions about a brand. They are kept apart on purpose, because a product can be made in India by a foreign company, and an Indian company can own a brand made abroad.</p>
+  <div class="two">
+    <div><b>Is the owner Indian?</b><p>Who finally controls the company that owns the brand.</p></div>
+    <div><b>Is it made in India?</b><p>Only where a source says where the product is made.</p></div>
+  </div>
+  <nav aria-label="On this page">
+    <ul class="toc">
+      <li><a href="#owner">Owner</a></li>
+      <li><a href="#made">Made in India</a></li>
+      <li><a href="#data">Where the data comes from</a></li>
+      <li><a href="#recheck">Rechecks</a></li>
+      <li><a href="#limits">What it cannot tell you</a></li>
+      <li><a href="#fix">Fix or add a brand</a></li>
+    </ul>
+  </nav>
 
-  <h2>1. Is the owner Indian?</h2>
+  <section id="owner" aria-labelledby="h-owner">
+  <span class="num">Question 1</span>
+  <h2 id="h-owner">Is the owner Indian?</h2>
   <p>A brand is <strong>Indian-owned</strong> when the company that finally owns it is Indian: its head office is in India <em>and</em> Indians hold the majority of it (a family, a group, a cooperative, or the government). Where the product is made or assembled does not change this answer.</p>
   <p>In practice a company is marked Indian-owned when its head office is in India and either the named Indian holders in the source together hold more than half, or an Indian family, group, cooperative or government is the declared controlling owner and the largest holder, with no foreign controller. Companies are bought, sold and split, so each company row shows the date it was checked and, where ownership changed recently, the year of the change.</p>
   <ul class="legend">
-    <li><span class="badge own-indian"><span aria-hidden="true">✓</span> Indian-owned</span>
+    <li><span class="verdict v-indian"><span class="vicon"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><strong>Indian-owned</strong></span>
       The final owner is Indian. Example: Amul is owned by farmer cooperatives in Gujarat. Jaguar and Land Rover are British brands, but their owner is Tata Motors Passenger Vehicles (Tata Group), so the owner is Indian.</li>
-    <li><span class="badge own-foreign"><span aria-hidden="true">✕</span> Foreign-owned</span>
+    <li><span class="verdict v-foreign"><span class="vicon"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.3 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.3-3.8-8.5S9.4 5.9 12 3.5Z"/></svg></span><strong>Foreign-owned</strong></span>
       The final owner is a foreign company, even if the brand started in India, is listed on Indian stock exchanges, or is made in India. Example: Hindustan Unilever brands (Lifebuoy, Surf Excel) are made in India, but Unilever of the UK owns the company. Thums Up is an Indian cola owned by Coca-Cola.</li>
-    <li><span class="badge own-widely_held"><span aria-hidden="true">◐</span> Indian, widely held</span>
+    <li><span class="verdict v-widely_held"><span class="vicon"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none"/></svg></span><strong>Indian, widely held</strong></span>
       The company is based in India but has no controlling owner: shares are spread across many Indian and foreign investors (for example ITC, HDFC Bank, or start-ups funded by global investors). We do not call these Indian-owned or foreign-owned, because our sources do not prove that Indians hold the majority.</li>
-    <li><span class="badge"><span aria-hidden="true">?</span> Ownership unknown</span>
+    <li><span class="verdict v-unknown"><span class="vicon"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 9.2a2.9 2.9 0 1 1 4 2.7c-.8.4-1.2 1-1.2 1.9v.6"/><path d="M12 17.6h.01"/></svg></span><strong>Ownership unknown</strong></span>
       The source does not settle who holds the majority, or the case is split (for example JSW MG Motor India, where Indian holders together have 51% and a Chinese company is the largest single holder).</li>
   </ul>
 
-  <h2>2. Is it made in India?</h2>
+  </section>
+  <section id="made" aria-labelledby="h-made">
+  <span class="num">Question 2</span>
+  <h2 id="h-made">Is it made in India?</h2>
   <ul class="legend">
-    <li><span class="badge mii-100">100% made in India</span> The source says the product is produced in India from Indian inputs. Used rarely, mostly for milk cooperatives.</li>
-    <li><span class="badge mii-51">51% or more made in India</span> A source gives a share of 51% or more made in India.</li>
-    <li><span class="badge mii-partial">Made in India, share not given</span> A source confirms the company makes this product in India, but gives no percentage. Some parts or ingredients may be imported.</li>
-    <li><span class="badge mii-no">Not made in India</span> A source says it is imported.</li>
+    <li><span class="pill mii-100"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V10l5 3V10l5 3V6l8 4v10Z"/><path d="M3 20h18"/></svg>100% made in India</span> The source says the product is produced in India from Indian inputs. Used rarely, mostly for milk cooperatives.</li>
+    <li><span class="pill mii-51"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V10l5 3V10l5 3V6l8 4v10Z"/><path d="M3 20h18"/></svg>51% or more made in India</span> A source gives a share of 51% or more made in India.</li>
+    <li><span class="pill mii-partial"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V10l5 3V10l5 3V6l8 4v10Z"/><path d="M3 20h18"/></svg>Made in India, share not given</span> A source confirms the company makes this product in India, but gives no percentage. Some parts or ingredients may be imported.</li>
+    <li><span class="pill mii-no"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V10l5 3V10l5 3V6l8 4v10Z"/><path d="M3 20h18"/></svg>Not made in India</span> A source says it is imported.</li>
   </ul>
   <p>Most brands show no made-in-India note. That means we have not found a source that says where it is made, not that it is imported. Services such as banks, apps, airlines and shops never show this note.</p>
 
-  <h2>Where the data comes from</h2>
+  </section>
+  <section id="data" aria-labelledby="h-data">
+  <span class="num">Sources</span>
+  <h2 id="h-data">Where the data comes from</h2>
   <ul>
     <li>Every brand row and every company row carries at least one source link. A row without a source cannot be added: an automatic check rejects it.</li>
     <li>On 2026-11-29 the owners of 96 companies, including every foreign-owned and widely held one we could check, were rechecked against company filings: stock-exchange shareholding patterns, annual reports, offer documents filed with SEBI, US SEC filings, or the parent company's own reports and press releases. Where no filing was available we used the company's official site or credible news. These rows show "Ownership as of", the date the filing describes.</li>
@@ -64,10 +93,16 @@
     <li>Each row shows the date it was last checked. Companies are bought and sold, so an old date means the row may be out of date.</li>
   </ul>
 
-  <h2>How often rows are rechecked</h2>
-  <p>Every row is rechecked against its sources every 6 months. A card whose brand or owner was last checked more than 180 days ago shows <span class="badge due">Due for recheck</span>. It means the row may be out of date, not that it is wrong: follow the source before you rely on it.</p>
+  </section>
+  <section id="recheck" aria-labelledby="h-recheck">
+  <span class="num">Freshness</span>
+  <h2 id="h-recheck">How often rows are rechecked</h2>
+  <p>Every row is rechecked against its sources every 6 months. A card whose brand or owner was last checked more than 180 days ago shows <span class="pill due"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Due for recheck</span>. It means the row may be out of date, not that it is wrong: follow the source before you rely on it.</p>
 
-  <h2>What this site cannot tell you</h2>
+  </section>
+  <section id="limits" aria-labelledby="h-limits">
+  <span class="num">Limits</span>
+  <h2 id="h-limits">What this site cannot tell you</h2>
   <ul>
     <li>It does not rate quality, price, ethics or safety.</li>
     <li>It does not know which factory made the exact pack in your hand. Read the label for "Made in" or "Country of origin".</li>
@@ -75,9 +110,13 @@
     <li>It is a volunteer list and it can be wrong. Follow the source link before you rely on a row.</li>
   </ul>
 
-  <h2>Fix or add a brand</h2>
+  </section>
+  <section id="fix" aria-labelledby="h-fix">
+  <span class="num">Corrections</span>
+  <h2 id="h-fix">Fix or add a brand</h2>
   <p>The data lives in two plain files, <a href="data/brands.json">brands.json</a> and <a href="data/companies.json">companies.json</a>. To correct a row or add a brand, use the <a href="./#say">Wanna say something?</a> box on the search page and name one source for each claim (publisher and page title).</p>
   <p class="small">This site is not affiliated with, sponsored by, or endorsed by any brand or company listed. Brand names belong to their owners.</p>
+  </section>
 </main>
 
 <footer class="foot">

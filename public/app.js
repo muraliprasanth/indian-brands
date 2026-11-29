@@ -9,7 +9,6 @@
     widely_held: 'Indian, widely held',
     unknown: 'Owner: don\'t know'
   };
-  var OWN_MARK = { indian: '✓', foreign: '✕', widely_held: '◐', unknown: '?' };
   var MII_LABEL = {
     '100': '100% made in India',
     '51': '51% or more made in India',
@@ -137,6 +136,49 @@
     syncUrl();
   }
 
+
+  /* ---- Drawing ---- */
+
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  /* Inline icons (stroke paths on a 24px grid). The verdict never relies on colour or icon alone: text is always next to it. */
+  var ICONS = {
+    indian: { p: ['m5 12.5 4.5 4.5L19 7.5'], w: 2.8 },
+    foreign: { p: ['M3.5 12h17', 'M12 3.5c2.6 2.4 3.8 5.3 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.3-3.8-8.5S9.4 5.9 12 3.5Z'], c: [12, 12, 8.5], w: 2 },
+    widely_held: { p: ['M12 4a8 8 0 0 1 0 16Z'], c: [12, 12, 8], w: 2.2, fill: 1 },
+    unknown: { p: ['M9.2 9.2a2.9 2.9 0 1 1 4 2.7c-.8.4-1.2 1-1.2 1.9v.6', 'M12 17.6h.01'], w: 2.6 },
+    factory: { p: ['M3 20V10l5 3V10l5 3V6l8 4v10Z', 'M3 20h18'], w: 1.8 },
+    clock: { p: ['M12 7.5V12l3 2'], c: [12, 12, 8.5], w: 2 },
+    link: { p: ['M14 4h6v6', 'M20 4 11 13', 'M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'], w: 2 },
+    search: { p: ['M16.5 16.5 21 21'], c: [11, 11, 7], w: 1.6 }
+  };
+
+  function icon(name, size) {
+    var d = ICONS[name];
+    var s = document.createElementNS(SVGNS, 'svg');
+    s.setAttribute('viewBox', '0 0 24 24');
+    s.setAttribute('width', size || 18);
+    s.setAttribute('height', size || 18);
+    s.setAttribute('aria-hidden', 'true');
+    s.setAttribute('focusable', 'false');
+    s.setAttribute('fill', 'none');
+    s.setAttribute('stroke', 'currentColor');
+    s.setAttribute('stroke-width', d.w);
+    s.setAttribute('stroke-linecap', 'round');
+    s.setAttribute('stroke-linejoin', 'round');
+    if (d.c) {
+      var c = document.createElementNS(SVGNS, 'circle');
+      c.setAttribute('cx', d.c[0]); c.setAttribute('cy', d.c[1]); c.setAttribute('r', d.c[2]);
+      s.appendChild(c);
+    }
+    d.p.forEach(function (path) {
+      var p = document.createElementNS(SVGNS, 'path');
+      p.setAttribute('d', path);
+      if (d.fill) { p.setAttribute('fill', 'currentColor'); p.setAttribute('stroke', 'none'); }
+      s.appendChild(p);
+    });
+    return s;
+  }
+
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) { n.className = cls; }
@@ -164,47 +206,57 @@
     } catch (e) { return url; }
   }
 
-  function sourceList(title, urls) {
-    var p = el('div', 'sources');
-    p.appendChild(el('span', '', title));
-    var ul = el('ul');
+  function sourceItems(ul, tag, urls) {
     urls.forEach(function (url) {
       if (!/^https:\/\//.test(url)) { return; }
       var li = el('li');
+      li.appendChild(el('span', 'tag', tag));
       var a = el('a', '', sourceLabel(url));
       a.href = url;
       a.rel = 'noopener noreferrer external';
+      a.appendChild(icon('link', 14));
       li.appendChild(a);
       ul.appendChild(li);
     });
-    p.appendChild(ul);
-    return p;
   }
 
-  function card(r) {
-    var li = el('li', 'card own-' + r.ownership);
+  function verdict(r) {
+    var v = el('div', 'verdict');
+    var disc = el('span', 'vicon');
+    disc.appendChild(icon(r.ownership, 20));
+    v.appendChild(disc);
+    var t = el('div');
+    t.appendChild(el('strong', '', OWN_LABEL[r.ownership]));
+    t.appendChild(el('span', 'vsub', 'Owned by ' + r.c.name));
+    v.appendChild(t);
+    return v;
+  }
+
+  function card(r, top) {
+    var li = el('li', 'card v-' + r.ownership + (top ? ' top' : ''));
+    if (top) { li.appendChild(el('p', 'best', 'Best match')); }
     var head = el('div', 'card-head');
     head.appendChild(el('h2', '', r.name));
     head.appendChild(el('span', 'cat', catName[r.category] || r.category));
     li.appendChild(head);
+    li.appendChild(verdict(r));
 
-    var badges = el('div', 'badges');
-    var b1 = el('span', 'badge own-' + r.ownership);
-    var mark = el('span', '', OWN_MARK[r.ownership]);
-    mark.setAttribute('aria-hidden', 'true');
-    b1.appendChild(mark);
-    b1.appendChild(el('span', '', OWN_LABEL[r.ownership]));
-    badges.appendChild(b1);
+    var pills = el('div', 'pills');
     /* the made-in-India note appears only where a source says so */
     if (MII_SHOWN[r.made_in_india]) {
-      badges.appendChild(el('span', 'badge mii-' + r.made_in_india, MII_LABEL[r.made_in_india]));
+      var m = el('span', 'pill mii-' + r.made_in_india);
+      m.appendChild(icon('factory', 16));
+      m.appendChild(document.createTextNode(MII_LABEL[r.made_in_india]));
+      pills.appendChild(m);
     }
     if (r.due) {
-      var due = el('span', 'badge due', 'Due for recheck');
+      var due = el('span', 'pill due');
+      due.appendChild(icon('clock', 16));
+      due.appendChild(document.createTextNode('Due for recheck'));
       due.title = 'Not checked for more than ' + RECHECK_DAYS + ' days. Follow the source before you rely on it.';
-      badges.appendChild(due);
+      pills.appendChild(due);
     }
-    li.appendChild(badges);
+    li.appendChild(pills);
 
     var dl = el('dl', 'facts');
     fact(dl, 'Company', r.c.name);
@@ -218,29 +270,75 @@
     if (r.note) { li.appendChild(el('p', 'note', r.note)); }
     if (r.c.note) { li.appendChild(el('p', 'note', r.c.note)); }
 
-    li.appendChild(sourceList('Brand source:', r.sources));
-    li.appendChild(sourceList('Ownership source:', r.c.sources));
+    var src = el('div', 'sources');
+    src.appendChild(el('h3', '', 'Sources'));
+    var ul = el('ul');
+    sourceItems(ul, 'Brand', r.sources);
+    sourceItems(ul, 'Owner', r.c.sources);
+    src.appendChild(ul);
+    li.appendChild(src);
     return li;
+  }
+
+  function emptyState() {
+    var e = el('li', 'empty');
+    var art = el('span', 'art');
+    art.appendChild(icon('search', 48));
+    e.appendChild(art);
+    var filtered = state.cat || state.own || state.mii;
+    e.appendChild(el('h2', '', state.q ? 'No brand matches “' + state.q + '”' : 'No brand matches these filters'));
+    e.appendChild(el('p', '', 'Check the spelling or try the company name. ' +
+      (filtered ? 'Filters are on, so some brands are hidden. ' : '') +
+      'If the brand is missing, tell us so it can be added with a source.'));
+    var actions = el('div', 'actions');
+    if (filtered) {
+      var b1 = el('button', 'btn primary', 'Clear filters');
+      b1.type = 'button';
+      b1.addEventListener('click', resetAll.bind(null, true));
+      actions.appendChild(b1);
+    }
+    if (state.q) {
+      var b2 = el('button', 'btn' + (filtered ? '' : ' primary'), 'Clear search');
+      b2.type = 'button';
+      b2.addEventListener('click', function () { setQuery(''); elQ.focus(); });
+      actions.appendChild(b2);
+    }
+    var a = el('a', 'btn', 'Tell us it is missing');
+    a.href = '#say';
+    actions.appendChild(a);
+    e.appendChild(actions);
+    return e;
   }
 
   function render() {
     var n = matches.length;
     var show = Math.min(n, state.shown);
     var frag = document.createDocumentFragment(), i;
-    for (i = 0; i < show; i++) { frag.appendChild(card(matches[i].r)); }
-    if (!n) {
-      var e = el('li', 'empty');
-      e.appendChild(el('p', '', 'No brand matches that search.'));
-      e.appendChild(el('p', '', 'Check the spelling, clear the filters, or tell us which brand is missing so it can be added with a source.'));
-      frag.appendChild(e);
-    }
+    /* an exact name or alias match is drawn wide, as the answer */
+    var top = !!state.q && n > 0 && matches[0].s >= 900;
+    for (i = 0; i < show; i++) { frag.appendChild(card(matches[i].r, top && i === 0)); }
+    if (!n) { frag.appendChild(emptyState()); }
     elResults.replaceChildren(frag);
     elMore.hidden = show >= n;
     if (!elMore.hidden) { elMore.textContent = 'Show more (' + (n - show) + ' left)'; }
     var indian = 0;
     for (i = 0; i < n; i++) { if (matches[i].r.ownership === 'indian') { indian++; } }
-    elCount.textContent = n === 1 ? '1 brand' + (indian ? ', Indian-owned' : '')
-      : n + ' brands' + (n ? ' · ' + indian + ' Indian-owned' : '');
+    elCount.replaceChildren();
+    elCount.appendChild(document.createTextNode(n === 1 ? '1 brand' : n + ' brands'));
+    if (n) { elCount.appendChild(el('span', 'muted', ' · ' + indian + ' Indian-owned')); }
+    elClear.hidden = !elQ.value;
+    document.body.classList.toggle('searching', !!state.q);
+    var on = (state.own ? 1 : 0) + (state.mii ? 1 : 0) + (state.cat ? 1 : 0);
+    $('filter-count').textContent = on ? '(' + on + ' on)' : '';
+    if (on) { $('filters-panel').open = true; }
+    syncChips();
+  }
+
+  function syncChips() {
+    var chips = elChips.querySelectorAll('.chip');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].setAttribute('aria-pressed', chips[i].getAttribute('data-cat') === state.cat ? 'true' : 'false');
+    }
   }
 
   function syncUrl() {
@@ -270,6 +368,18 @@
     setOwn(state.own);
   }
 
+  function stats(n, own, cats) {
+    var items = [[n, 'brands'], [own.indian || 0, 'Indian-owned'], [own.foreign || 0, 'foreign-owned'], [cats, 'categories']];
+    var frag = document.createDocumentFragment();
+    items.forEach(function (it) {
+      var li = el('li');
+      li.appendChild(el('b', '', String(it[0])));
+      li.appendChild(el('span', '', it[1]));
+      frag.appendChild(li);
+    });
+    $('stats').replaceChildren(frag);
+  }
+
   function prepare(brands, companies, categories) {
     var byId = {}, groups = {}, order = [];
     companies.forEach(function (c) { byId[c.id] = c; });
@@ -278,20 +388,39 @@
       if (!groups[c.group]) { groups[c.group] = []; order.push(c.group); }
       groups[c.group].push(c);
     });
-    var counts = {};
+    var counts = {}, used = 0;
     brands.forEach(function (b) { counts[b.category] = (counts[b.category] || 0) + 1; });
+    var chipFrag = document.createDocumentFragment();
     order.forEach(function (g) {
       var og = document.createElement('optgroup');
       og.label = g;
+      var box = el('div', 'group');
+      box.appendChild(el('h3', '', g));
+      var ul = el('ul', 'chips');
       groups[g].forEach(function (c) {
         if (!counts[c.id]) { return; }
+        used++;
         var o = document.createElement('option');
         o.value = c.id;
         o.textContent = c.name + ' (' + counts[c.id] + ')';
         og.appendChild(o);
+        var li = el('li');
+        var b = el('button', 'chip', c.name);
+        b.type = 'button';
+        b.setAttribute('data-cat', c.id);
+        b.setAttribute('aria-pressed', 'false');
+        b.appendChild(el('span', 'n', String(counts[c.id])));
+        li.appendChild(b);
+        ul.appendChild(li);
       });
-      if (og.children.length) { elCat.appendChild(og); }
+      if (og.children.length) {
+        elCat.appendChild(og);
+        box.appendChild(ul);
+        chipFrag.appendChild(box);
+      }
     });
+    elChips.replaceChildren(chipFrag);
+    $('cat-total').textContent = '(' + used + ')';
     rows = brands.filter(function (b) { return byId[b.company]; }).map(function (b) {
       var c = byId[b.company];
       var fName = fold(b.name);
@@ -310,6 +439,9 @@
         hay: [fName, fAliases.join(' '), fCompany, fold(c.controlled_by), fold(catName[b.category])].join(' ')
       };
     });
+    var own = {};
+    rows.forEach(function (r) { own[r.ownership] = (own[r.ownership] || 0) + 1; });
+    stats(rows.length, own, used);
   }
 
   function getJson(path) {
@@ -319,15 +451,72 @@
     });
   }
 
+  /* ---- Events ---- */
+
+  var elClear = $('clear'), elChips = $('cat-chips');
+
+  function setQuery(v) {
+    elQ.value = v;
+    state.q = v.trim().slice(0, 80);
+    state.shown = PAGE;
+    apply();
+  }
+
+  function resetAll(keepQuery) {
+    var q = keepQuery === true ? state.q : '';
+    state = { q: q, cat: '', own: '', mii: '', shown: PAGE };
+    elQ.value = q; elCat.value = ''; elMii.value = ''; setOwn('');
+    apply();
+    elQ.focus();
+  }
+
   var timer = null;
   elQ.addEventListener('input', function () {
+    elClear.hidden = !elQ.value;
     clearTimeout(timer);
     timer = setTimeout(function () { state.q = elQ.value.trim().slice(0, 80); state.shown = PAGE; apply(); }, 90);
+  });
+  elQ.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && elQ.value) { e.preventDefault(); setQuery(''); }
   });
   $('search-form').addEventListener('submit', function (e) {
     e.preventDefault();
     state.q = elQ.value.trim().slice(0, 80); state.shown = PAGE; apply();
     elResults.focus();
+  });
+  elClear.addEventListener('click', function () { setQuery(''); elQ.focus(); });
+  $('try').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-q]') : null;
+    if (!b) { return; }
+    state.cat = ''; state.own = ''; state.mii = '';
+    elCat.value = ''; elMii.value = ''; setOwn('');
+    setQuery(b.getAttribute('data-q'));
+    elResults.focus();
+  });
+  elChips.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.chip') : null;
+    if (!b) { return; }
+    var id = b.getAttribute('data-cat');
+    state.cat = state.cat === id ? '' : id;
+    elCat.value = state.cat;
+    state.shown = PAGE;
+    apply();
+  });
+  /* "/" jumps to the search box, as on many sites, unless the visitor is typing somewhere */
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) { return; }
+    var t = e.target, tag = t && t.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) { return; }
+    e.preventDefault();
+    elQ.focus();
+    elQ.select();
+  });
+  /* links to the comment box open it */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href="#say"]') : null;
+    if (!a) { return; }
+    var d = document.querySelector('#say details');
+    if (d) { d.open = true; }
   });
   elCat.addEventListener('change', function () { state.cat = elCat.value; state.shown = PAGE; apply(); });
   elMii.addEventListener('change', function () { state.mii = elMii.value; state.shown = PAGE; apply(); });
@@ -341,12 +530,14 @@
     var next = elResults.children[first];
     if (next) { next.setAttribute('tabindex', '-1'); next.focus(); }
   });
-  elReset.addEventListener('click', function () {
-    state = { q: '', cat: '', own: '', mii: '', shown: PAGE };
-    elQ.value = ''; elCat.value = ''; elMii.value = ''; setOwn('');
-    apply();
-    elQ.focus();
-  });
+  elReset.addEventListener('click', resetAll);
+
+  /* open the category list by default on wide screens, where it fits without pushing results down far */
+  if (window.matchMedia && window.matchMedia('(min-width: 900px)').matches) {
+    /* on a fresh visit (no search in the link) categories and filters are the starting point;
+       with a search, the answer comes first */
+    if (!new URLSearchParams(location.search).get('q')) { $('browse').open = true; $('filters-panel').open = true; }
+  }
 
   Promise.all([getJson('data/brands.json'), getJson('data/companies.json'), getJson('data/categories.json')])
     .then(function (d) {

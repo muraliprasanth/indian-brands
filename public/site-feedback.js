@@ -1,10 +1,9 @@
-/* The one comment box of this site, "Wanna say something?".
-   Same client as the owner's other public sites (doomsday-fdfs/public/site-feedback.js), styled by style.css.
+/* The one comment box of this site, "Wanna say something?", styled by style.css.
    Put <section data-feedback-site="KEY"></section> where the box should be and load this file with defer.
-   It sends one text message to the shared feedback API of the Watch Map project. KEY must be listed in SITES
-   in mcu-watch-map/lib/feedback.js for this page's origin, or the API refuses it. Nothing about the visitor is
-   stored here; the server keeps the text, the time and a keyed hash of the IP address (only to limit how often
-   one address can post). Messages are mailed to the owner, never shown publicly. */
+   It sends one text message to a shared feedback API (the URL below; it must also be allowed by connect-src
+   in _headers). KEY must be listed in that API's site list for this page's origin, or the API refuses it.
+   Nothing about the visitor is stored here; the server keeps the text, the time and a keyed hash of the IP
+   address (only to limit how often one address can post). Messages are never shown publicly. */
 (function () {
   "use strict";
   var API = "https://mcu-watch-map.pages.dev/api/feedback";
