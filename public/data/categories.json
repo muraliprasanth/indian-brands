@@ -19,6 +19,7 @@
 {"id": "apparel", "name": "Clothing", "group": "Clothing and accessories"},
 {"id": "footwear", "name": "Footwear", "group": "Clothing and accessories"},
 {"id": "sports-fitness", "name": "Sports and fitness gear", "group": "Clothing and accessories"},
+{"id": "bags-luggage", "name": "Bags and luggage", "group": "Clothing and accessories"},
 {"id": "watches-eyewear", "name": "Watches and eyewear", "group": "Clothing and accessories"},
 {"id": "jewellery", "name": "Jewellery", "group": "Clothing and accessories"},
 {"id": "stationery", "name": "Stationery", "group": "Home"},

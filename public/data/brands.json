@@ -569,5 +569,7 @@
 {"id": "comfort", "name": "Comfort", "category": "household-cleaning", "company": "hul", "made_in_india": "unknown", "aliases": ["comfort after wash", "comfort fabric conditioner"], "sources": ["https://en.wikipedia.org/wiki/Comfort_(fabric_softener)"], "last_checked": "2026-12-02"},
 {"id": "gnc", "name": "GNC", "category": "packaged-food", "company": "gnc", "made_in_india": "unknown", "aliases": ["gnc protein"], "sources": ["https://en.wikipedia.org/wiki/GNC_(company)"], "last_checked": "2026-12-02"},
 {"id": "visa", "name": "Visa", "category": "fintech", "company": "visa", "made_in_india": "na", "aliases": ["visa card"], "sources": ["https://en.wikipedia.org/wiki/Visa_Inc."], "last_checked": "2026-12-02"},
-{"id": "mastercard", "name": "Mastercard", "category": "fintech", "company": "mastercard", "made_in_india": "na", "aliases": ["master card"], "sources": ["https://en.wikipedia.org/wiki/Mastercard"], "last_checked": "2026-12-02"}
+{"id": "mastercard", "name": "Mastercard", "category": "fintech", "company": "mastercard", "made_in_india": "na", "aliases": ["master card"], "sources": ["https://en.wikipedia.org/wiki/Mastercard"], "last_checked": "2026-12-02"},
+{"id": "arctic-fox", "name": "Arctic Fox", "category": "bags-luggage", "company": "arctic-fox-india", "made_in_india": "unknown", "aliases": ["artic fox", "arctic fox bag"], "sources": ["https://www.mediainfoline.com/brand/bhuvan-bam-first-brand-ambassador-arctic-fox"], "last_checked": "2026-12-02"},
+{"id": "american-tourister", "name": "American Tourister", "category": "bags-luggage", "company": "samsonite", "made_in_india": "unknown", "aliases": ["american tourister bag"], "sources": ["https://en.wikipedia.org/wiki/American_Tourister"], "last_checked": "2026-12-02"}
 ]
