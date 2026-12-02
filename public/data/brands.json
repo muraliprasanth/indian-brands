@@ -604,5 +604,7 @@
 {"id": "star-sports", "name": "Star Sports", "category": "apps", "company": "jiostar", "made_in_india": "na", "sources": ["https://en.wikipedia.org/wiki/Star_Sports_(Indian_TV_network)"], "last_checked": "2026-12-02"},
 {"id": "grt", "name": "GRT Jewellers", "category": "jewellery", "company": "grt", "made_in_india": "unknown", "aliases": ["grt"], "sources": ["https://www.grtjewels.com/about-grt/our-story"], "last_checked": "2026-12-02"},
 {"id": "lalithaa", "name": "Lalithaa Jewellery", "category": "jewellery", "company": "lalithaa", "made_in_india": "unknown", "aliases": ["lalitha jewellery", "lalithaa"], "sources": ["https://www.indiainfoline.com/company/lalithaa-jewellery-mart-ltd/summary"], "last_checked": "2026-12-02"},
-{"id": "schneider-electric", "name": "Schneider Electric", "category": "construction", "company": "schneider", "made_in_india": "unknown", "aliases": ["schneider switches"], "sources": ["https://en.wikipedia.org/wiki/Schneider_Electric"], "last_checked": "2026-12-02"}
+{"id": "schneider-electric", "name": "Schneider Electric", "category": "construction", "company": "schneider", "made_in_india": "unknown", "aliases": ["schneider switches"], "sources": ["https://en.wikipedia.org/wiki/Schneider_Electric"], "last_checked": "2026-12-02"},
+{"id": "schindler", "name": "Schindler", "category": "construction", "company": "schindler", "made_in_india": "unknown", "aliases": ["schindler lift", "schlindler"], "sources": ["https://en.wikipedia.org/wiki/Schindler_Group"], "last_checked": "2026-12-02"},
+{"id": "etihad", "name": "Etihad Airways", "category": "airlines", "company": "etihad", "made_in_india": "na", "aliases": ["etihad", "ethihad"], "sources": ["https://en.wikipedia.org/wiki/Etihad_Airways"], "last_checked": "2026-12-02"}
 ]
