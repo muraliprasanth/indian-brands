@@ -2,13 +2,13 @@
 Run: python3 -I scripts/contrast_colour.py   (exit 1 if any pair fails)
 color-mix(in srgb, A p%, B) is a plain mix of the gamma-encoded channels, as browsers do."""
 import sys
-HUES = {'amber': '#e09a12', 'coral': '#e2583e', 'teal': '#149c82', 'rose': '#d6407f',
-        'indigo': '#5866e0', 'sky': '#1f8fc6', 'violet': '#8a55d4', 'lime': '#5f9a1c'}
+HUES = {'red': '#d7263d', 'scarlet': '#e5484d', 'coal': '#3d3838', 'wine': '#8e1b3a',
+        'graphite': '#6b6262', 'crimson': '#b0122b', 'maroon': '#7a1c1c', 'ruby': '#c2185b'}
 THEMES = {
-    'light': dict(bg='#f1f5f0', surface='#fcfdfb', ink='#1b2620', ink2='#3f4e46', accent='#2c6a5d',
-                  i='#2e7a49', f='#a5452a', w='#2d6c8c', saffron='#c2410c', green='#15803d'),
-    'dark': dict(bg='#0f1614', surface='#17201d', ink='#e8f0eb', ink2='#a8b9b0', accent='#8fd0bd',
-                 i='#7ecf99', f='#eb9a7c', w='#86c2df', saffron='#fdba74', green='#86efac'),
+    'light': dict(bg='#f6f4f4', surface='#ffffff', ink='#141212', ink2='#4a4242', accent='#b3121f',
+                  i='#c0161f', f='#3d3838', w='#85407a', red='#b3121f', black='#141212'),
+    'dark': dict(bg='#0c0b0b', surface='#171414', ink='#f3eeee', ink2='#bdb2b2', accent='#ff6b6f',
+                 i='#ff7a7d', f='#b8b0b0', w='#d68cc8', red='#ff6b6f', black='#f3eeee'),
 }
 def rgb(h): return [int(h[i:i + 2], 16) for i in (1, 3, 5)]
 def mix(a, p, b):
@@ -40,12 +40,12 @@ for t, T in THEMES.items():
         m = T[n]; bg = mix(m, .13, T['surface'])
         check(t, 'stat number:' + n, mix(m, .45, T['ink']), bg, 3.0)   # 26px+ text
         check(t, 'stat label:' + n, T['ink'], bg, 4.5)
-    say = mix(HUES['amber'], .14, T['surface'])
-    check(t, 'say title', mix(HUES['coral'], .40, T['ink']), say, 4.5)
+    say = mix(HUES['red'], .14, T['surface'])
+    check(t, 'say title', mix(HUES['scarlet'], .40, T['ink']), say, 4.5)
     check(t, 'say text', T['ink'], say, 4.5)
-    check(t, 'kicker', T['saffron'], T['bg'], 4.5)
-    check(t, 'headline gradient:saffron', T['saffron'], T['bg'], 3.0)
-    check(t, 'headline gradient:green', T['green'], T['bg'], 3.0)
+    check(t, 'kicker', T['red'], T['bg'], 4.5)
+    check(t, 'headline gradient:red', T['red'], T['bg'], 3.0)
+    check(t, 'headline gradient:black', T['black'], T['bg'], 3.0)
 for (t, kind), (r, name, need) in sorted(worst.items()):
     print('%-5s %-20s worst %.2f (need %.1f) %s' % (t, kind, r, need, name))
 print('FAILED %d' % fails if fails else 'OK: every colour-pass pair meets AA')
