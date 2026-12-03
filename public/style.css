@@ -6,8 +6,8 @@
   --surface: #fcfdfb;
   --surface-2: #e7eee5;
   --ink: #1b2620;
-  --ink-2: #4a5a51;
-  --placeholder: #5f6f66;
+  --ink-2: #3f4e46;
+  --placeholder: #5a6a61;
   --line: #d8e2d5;
   --field-line: #7b8b81;
   --accent: #2c6a5d;
@@ -468,3 +468,79 @@ h1 em { background: linear-gradient(100deg, var(--accent), var(--w-disc)); -webk
   .moment:nth-child(6) { animation-delay: .2s; } .moment:nth-child(7) { animation-delay: .24s; }
   .moment:nth-child(8) { animation-delay: .28s; }
 }
+
+/* Colour pass (2026-12-03): one hue per everyday moment and category group, chips tinted by owner type,
+   a tricolour accent, a brighter comment box. Hues mix with the theme's own surface and ink through
+   color-mix, so the same rules work in light and dark; scripts/contrast_colour.py checks every pair. */
+:root {
+  --h-amber: #e09a12; --h-coral: #e2583e; --h-teal: #149c82; --h-rose: #d6407f;
+  --h-indigo: #5866e0; --h-sky: #1f8fc6; --h-violet: #8a55d4; --h-lime: #5f9a1c;
+  --saffron: #c2410c; --green: #15803d;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --saffron: #fdba74; --green: #86efac; } }
+:root[data-theme="dark"] { --saffron: #fdba74; --green: #86efac; }
+
+/* tricolour line under the header */
+header.top { border-bottom: 0; box-shadow: 0 1px 0 var(--line); }
+header.top::after {
+  content: ""; position: absolute; inset: auto 0 -3px 0; height: 3px;
+  background: linear-gradient(90deg, var(--saffron) 0 33.3%, var(--surface) 33.3% 66.6%, var(--green) 66.6%);
+}
+h1 em { background: linear-gradient(100deg, var(--saffron) 10%, var(--green) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.kicker { color: var(--saffron); }
+
+/* moment cards: each has its own hue */
+.moment { --m: var(--h-teal); background: linear-gradient(180deg, color-mix(in srgb, var(--m) 16%, var(--surface)) 0, var(--surface) 150px); border-color: color-mix(in srgb, var(--m) 30%, var(--line)); }
+.moment::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--m); }
+.moment:nth-child(1) { --m: var(--h-amber); } .moment:nth-child(2) { --m: var(--h-coral); }
+.moment:nth-child(3) { --m: var(--h-teal); }  .moment:nth-child(4) { --m: var(--h-rose); }
+.moment:nth-child(5) { --m: var(--h-indigo); } .moment:nth-child(6) { --m: var(--h-sky); }
+.moment:nth-child(7) { --m: var(--h-violet); } .moment:nth-child(8) { --m: var(--h-lime); }
+.moment h3 { color: color-mix(in srgb, var(--m) 42%, var(--ink)); font-size: 19px; }
+.moment .micon { background: color-mix(in srgb, var(--m) 26%, var(--surface)); color: color-mix(in srgb, var(--m) 55%, var(--ink)); }
+.moment .when { color: var(--ink-2); font-size: 16px; }
+.moment .chip { font-size: 16px; }
+
+/* brand chips carry their owner colour, not only a dot */
+.chip:has(.dot) { border-color: color-mix(in srgb, currentColor 22%, transparent); font-weight: 500; }
+.chip:has(.dot.indian) { background: var(--i-bg); color: var(--i-ink); }
+.chip:has(.dot.foreign) { background: var(--f-bg); color: var(--f-ink); }
+.chip:has(.dot.widely_held) { background: var(--w-bg); color: var(--w-ink); }
+.chip:has(.dot.unknown) { background: var(--u-bg); color: var(--u-ink); }
+.chip:has(.dot):hover { border-color: currentColor; }
+.day-key li { font-weight: 500; color: var(--ink); }
+
+/* stat tiles */
+.stats li { --m: var(--accent); background: color-mix(in srgb, var(--m) 13%, var(--surface)); border-color: color-mix(in srgb, var(--m) 30%, var(--line)); }
+.stats li::after { height: 4px; opacity: 1; background: var(--m); }
+.stats li:nth-child(2) { --m: var(--i-disc); } .stats li:nth-child(3) { --m: var(--f-disc); } .stats li:nth-child(4) { --m: var(--w-disc); }
+.stats b { color: color-mix(in srgb, var(--m) 45%, var(--ink)); font-weight: 600; }
+.stats span { color: var(--ink); }
+
+/* category groups in "Browse by category" */
+.group { --m: var(--h-teal); background: color-mix(in srgb, var(--m) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--m) 24%, var(--line)); border-radius: 16px; padding: 12px 14px 14px; }
+.group:nth-child(8n+1) { --m: var(--h-amber); } .group:nth-child(8n+2) { --m: var(--h-coral); }
+.group:nth-child(8n+3) { --m: var(--h-teal); }  .group:nth-child(8n+4) { --m: var(--h-rose); }
+.group:nth-child(8n+5) { --m: var(--h-indigo); } .group:nth-child(8n+6) { --m: var(--h-sky); }
+.group:nth-child(8n+7) { --m: var(--h-violet); } .group:nth-child(8n+8) { --m: var(--h-lime); }
+.group h3 { color: color-mix(in srgb, var(--m) 42%, var(--ink)); font-size: 15px; }
+.group .chip { background: var(--surface); border-color: color-mix(in srgb, var(--m) 40%, var(--line)); }
+.group .chip:hover { border-color: var(--m); }
+.group .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); }
+
+/* try buttons */
+.try button { background: var(--surface); border-color: color-mix(in srgb, var(--saffron) 35%, var(--field-line)); }
+.try button:hover { background: color-mix(in srgb, var(--saffron) 10%, var(--surface)); border-color: var(--saffron); }
+
+/* "Wanna say something?" box */
+.say details {
+  border: 1.5px solid color-mix(in srgb, var(--h-amber) 45%, var(--line));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--h-amber) 14%, var(--surface)), color-mix(in srgb, var(--h-rose) 10%, var(--surface)));
+}
+.say summary { gap: 10px; font-size: 19px; color: color-mix(in srgb, var(--h-coral) 40%, var(--ink)); }
+.say summary::before {
+  content: "💬"; display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 12px;
+  background: color-mix(in srgb, var(--h-amber) 30%, var(--surface)); font-size: 19px;
+}
+.say label { color: var(--ink); line-height: 1.55; }
+.say textarea { background: var(--surface); }
