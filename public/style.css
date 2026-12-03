@@ -1,25 +1,25 @@
-/* Indian Brands. Soothing sage and eucalyptus palette with warm sand, system fonts only.
+/* Indian Brands. Black and red palette (no tricolour), system fonts only.
    Every text/background pair below meets WCAG AA in both themes (scripts/contrast check in the commit message).
    Light is the default; dark follows the device, or the switch in the header (theme.js) when one was chosen. */
 :root {
-  --bg: #f1f5f0;
-  --surface: #fcfdfb;
-  --surface-2: #e7eee5;
-  --ink: #1b2620;
-  --ink-2: #3f4e46;
-  --placeholder: #5a6a61;
-  --line: #d8e2d5;
-  --field-line: #7b8b81;
-  --accent: #2c6a5d;
+  --bg: #f6f4f4;
+  --surface: #ffffff;
+  --surface-2: #eeeaea;
+  --ink: #141212;
+  --ink-2: #4a4242;
+  --placeholder: #5f5757;
+  --line: #e3dcdc;
+  --field-line: #857b7b;
+  --accent: #b3121f;
   --on-accent: #ffffff;
-  --focus: #2c6a5d;
-  --glow-1: #d6eadf; --glow-2: #e9e4f3; --glow-3: #f5e9d8;
-  --i-bg: #e1f0e4; --i-ink: #1d5632; --i-disc: #2e7a49;
-  --f-bg: #f7e8e1; --f-ink: #7a321f; --f-disc: #a5452a;
-  --w-bg: #e1edf3; --w-ink: #1b4b63; --w-disc: #2d6c8c;
-  --u-bg: #eeebe3; --u-ink: #4d483c; --u-disc: #776f60;
+  --focus: #b3121f;
+  --glow-1: #f7dede; --glow-2: #ebe8e8; --glow-3: #f4e4e4;
+  --i-bg: #fbe3e4; --i-ink: #8a0f18; --i-disc: #c0161f;
+  --f-bg: #e7e5e5; --f-ink: #1f1c1c; --f-disc: #3d3838;
+  --w-bg: #f0e3ee; --w-ink: #5a2350; --w-disc: #85407a;
+  --u-bg: #efebe8; --u-ink: #4d4845; --u-disc: #7a726d;
   --on-disc: #ffffff;
-  --shadow: 0 1px 2px rgba(27, 38, 32, .05), 0 14px 34px -22px rgba(27, 38, 32, .30);
+  --shadow: 0 1px 2px rgba(20, 18, 18, .06), 0 14px 34px -22px rgba(20, 18, 18, .32);
   --radius: 20px;
   --display: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
   --body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif;
@@ -28,46 +28,46 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0f1614;
-    --surface: #17201d;
-    --surface-2: #213029;
-    --ink: #e8f0eb;
-    --ink-2: #a8b9b0;
-    --placeholder: #93a59b;
-    --line: #2b3a34;
-    --field-line: #6d8077;
-    --accent: #8fd0bd;
-    --on-accent: #0c2420;
-    --focus: #8fd0bd;
-    --glow-1: #16302a; --glow-2: #1f2034; --glow-3: #2a2418;
-    --i-bg: #1b3726; --i-ink: #bfe7cb; --i-disc: #7ecf99;
-    --f-bg: #3b221a; --f-ink: #f5c8b6; --f-disc: #eb9a7c;
-    --w-bg: #162e3a; --w-ink: #bfdfef; --w-disc: #86c2df;
-    --u-bg: #292823; --u-ink: #dcd7ca; --u-disc: #aca591;
-    --on-disc: #0f1614;
+    --bg: #0c0b0b;
+    --surface: #171414;
+    --surface-2: #231d1d;
+    --ink: #f3eeee;
+    --ink-2: #bdb2b2;
+    --placeholder: #a69a9a;
+    --line: #342b2b;
+    --field-line: #7c6f6f;
+    --accent: #ff6b6f;
+    --on-accent: #1c0406;
+    --focus: #ff6b6f;
+    --glow-1: #2b1012; --glow-2: #1c1a1a; --glow-3: #261515;
+    --i-bg: #3b1416; --i-ink: #ffcaca; --i-disc: #ff7a7d;
+    --f-bg: #2a2727; --f-ink: #e8e4e4; --f-disc: #b8b0b0;
+    --w-bg: #33182f; --w-ink: #f2cbe9; --w-disc: #d68cc8;
+    --u-bg: #29251f; --u-ink: #dcd7ca; --u-disc: #aca591;
+    --on-disc: #0c0b0b;
     --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 36px -22px rgba(0, 0, 0, .85);
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #0f1614;
-  --surface: #17201d;
-  --surface-2: #213029;
-  --ink: #e8f0eb;
-  --ink-2: #a8b9b0;
-  --placeholder: #93a59b;
-  --line: #2b3a34;
-  --field-line: #6d8077;
-  --accent: #8fd0bd;
-  --on-accent: #0c2420;
-  --focus: #8fd0bd;
-  --glow-1: #16302a; --glow-2: #1f2034; --glow-3: #2a2418;
-  --i-bg: #1b3726; --i-ink: #bfe7cb; --i-disc: #7ecf99;
-  --f-bg: #3b221a; --f-ink: #f5c8b6; --f-disc: #eb9a7c;
-  --w-bg: #162e3a; --w-ink: #bfdfef; --w-disc: #86c2df;
-  --u-bg: #292823; --u-ink: #dcd7ca; --u-disc: #aca591;
-  --on-disc: #0f1614;
+  --bg: #0c0b0b;
+  --surface: #171414;
+  --surface-2: #231d1d;
+  --ink: #f3eeee;
+  --ink-2: #bdb2b2;
+  --placeholder: #a69a9a;
+  --line: #342b2b;
+  --field-line: #7c6f6f;
+  --accent: #ff6b6f;
+  --on-accent: #1c0406;
+  --focus: #ff6b6f;
+  --glow-1: #2b1012; --glow-2: #1c1a1a; --glow-3: #261515;
+  --i-bg: #3b1416; --i-ink: #ffcaca; --i-disc: #ff7a7d;
+  --f-bg: #2a2727; --f-ink: #e8e4e4; --f-disc: #b8b0b0;
+  --w-bg: #33182f; --w-ink: #f2cbe9; --w-disc: #d68cc8;
+  --u-bg: #29251f; --u-ink: #dcd7ca; --u-disc: #aca591;
+  --on-disc: #0c0b0b;
   --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 36px -22px rgba(0, 0, 0, .85);
   color-scheme: dark;
 }
@@ -470,32 +470,32 @@ h1 em { background: linear-gradient(100deg, var(--accent), var(--w-disc)); -webk
 }
 
 /* Colour pass (2026-12-03): one hue per everyday moment and category group, chips tinted by owner type,
-   a tricolour accent, a brighter comment box. Hues mix with the theme's own surface and ink through
+   a black and red accent (tricolour removed 2026-12-03), a brighter comment box. Hues mix with the theme's own surface and ink through
    color-mix, so the same rules work in light and dark; scripts/contrast_colour.py checks every pair. */
 :root {
-  --h-amber: #e09a12; --h-coral: #e2583e; --h-teal: #149c82; --h-rose: #d6407f;
-  --h-indigo: #5866e0; --h-sky: #1f8fc6; --h-violet: #8a55d4; --h-lime: #5f9a1c;
-  --saffron: #c2410c; --green: #15803d;
+  --h-red: #d7263d; --h-scarlet: #e5484d; --h-coal: #3d3838; --h-wine: #8e1b3a;
+  --h-graphite: #6b6262; --h-crimson: #b0122b; --h-maroon: #7a1c1c; --h-ruby: #c2185b;
+  --red: #b3121f; --black: #141212;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --saffron: #fdba74; --green: #86efac; } }
-:root[data-theme="dark"] { --saffron: #fdba74; --green: #86efac; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --red: #ff6b6f; --black: #f3eeee; } }
+:root[data-theme="dark"] { --red: #ff6b6f; --black: #f3eeee; }
 
-/* tricolour line under the header */
+/* black-over-red line under the header */
 header.top { border-bottom: 0; box-shadow: 0 1px 0 var(--line); }
 header.top::after {
-  content: ""; position: absolute; inset: auto 0 -3px 0; height: 3px;
-  background: linear-gradient(90deg, var(--saffron) 0 33.3%, var(--surface) 33.3% 66.6%, var(--green) 66.6%);
+  content: ""; position: absolute; inset: auto 0 -4px 0; height: 4px;
+  background: linear-gradient(180deg, #000 0 50%, var(--red) 50%);
 }
-h1 em { background: linear-gradient(100deg, var(--saffron) 10%, var(--green) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.kicker { color: var(--saffron); }
+h1 em { background: linear-gradient(100deg, var(--black) 5%, var(--red) 70%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.kicker { color: var(--red); }
 
 /* moment cards: each has its own hue */
-.moment { --m: var(--h-teal); background: linear-gradient(180deg, color-mix(in srgb, var(--m) 16%, var(--surface)) 0, var(--surface) 150px); border-color: color-mix(in srgb, var(--m) 30%, var(--line)); }
+.moment { --m: var(--h-coal); background: linear-gradient(180deg, color-mix(in srgb, var(--m) 16%, var(--surface)) 0, var(--surface) 150px); border-color: color-mix(in srgb, var(--m) 30%, var(--line)); }
 .moment::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--m); }
-.moment:nth-child(1) { --m: var(--h-amber); } .moment:nth-child(2) { --m: var(--h-coral); }
-.moment:nth-child(3) { --m: var(--h-teal); }  .moment:nth-child(4) { --m: var(--h-rose); }
-.moment:nth-child(5) { --m: var(--h-indigo); } .moment:nth-child(6) { --m: var(--h-sky); }
-.moment:nth-child(7) { --m: var(--h-violet); } .moment:nth-child(8) { --m: var(--h-lime); }
+.moment:nth-child(1) { --m: var(--h-red); } .moment:nth-child(2) { --m: var(--h-scarlet); }
+.moment:nth-child(3) { --m: var(--h-coal); }  .moment:nth-child(4) { --m: var(--h-wine); }
+.moment:nth-child(5) { --m: var(--h-graphite); } .moment:nth-child(6) { --m: var(--h-crimson); }
+.moment:nth-child(7) { --m: var(--h-maroon); } .moment:nth-child(8) { --m: var(--h-ruby); }
 .moment h3 { color: color-mix(in srgb, var(--m) 42%, var(--ink)); font-size: 19px; }
 .moment .micon { background: color-mix(in srgb, var(--m) 26%, var(--surface)); color: color-mix(in srgb, var(--m) 55%, var(--ink)); }
 .moment .when { color: var(--ink-2); font-size: 16px; }
@@ -518,29 +518,29 @@ h1 em { background: linear-gradient(100deg, var(--saffron) 10%, var(--green) 90%
 .stats span { color: var(--ink); }
 
 /* category groups in "Browse by category" */
-.group { --m: var(--h-teal); background: color-mix(in srgb, var(--m) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--m) 24%, var(--line)); border-radius: 16px; padding: 12px 14px 14px; }
-.group:nth-child(8n+1) { --m: var(--h-amber); } .group:nth-child(8n+2) { --m: var(--h-coral); }
-.group:nth-child(8n+3) { --m: var(--h-teal); }  .group:nth-child(8n+4) { --m: var(--h-rose); }
-.group:nth-child(8n+5) { --m: var(--h-indigo); } .group:nth-child(8n+6) { --m: var(--h-sky); }
-.group:nth-child(8n+7) { --m: var(--h-violet); } .group:nth-child(8n+8) { --m: var(--h-lime); }
+.group { --m: var(--h-coal); background: color-mix(in srgb, var(--m) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--m) 24%, var(--line)); border-radius: 16px; padding: 12px 14px 14px; }
+.group:nth-child(8n+1) { --m: var(--h-red); } .group:nth-child(8n+2) { --m: var(--h-scarlet); }
+.group:nth-child(8n+3) { --m: var(--h-coal); }  .group:nth-child(8n+4) { --m: var(--h-wine); }
+.group:nth-child(8n+5) { --m: var(--h-graphite); } .group:nth-child(8n+6) { --m: var(--h-crimson); }
+.group:nth-child(8n+7) { --m: var(--h-maroon); } .group:nth-child(8n+8) { --m: var(--h-ruby); }
 .group h3 { color: color-mix(in srgb, var(--m) 42%, var(--ink)); font-size: 15px; }
 .group .chip { background: var(--surface); border-color: color-mix(in srgb, var(--m) 40%, var(--line)); }
 .group .chip:hover { border-color: var(--m); }
 .group .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); }
 
 /* try buttons */
-.try button { background: var(--surface); border-color: color-mix(in srgb, var(--saffron) 35%, var(--field-line)); }
-.try button:hover { background: color-mix(in srgb, var(--saffron) 10%, var(--surface)); border-color: var(--saffron); }
+.try button { background: var(--surface); border-color: color-mix(in srgb, var(--red) 35%, var(--field-line)); }
+.try button:hover { background: color-mix(in srgb, var(--red) 10%, var(--surface)); border-color: var(--red); }
 
 /* "Wanna say something?" box */
 .say details {
-  border: 1.5px solid color-mix(in srgb, var(--h-amber) 45%, var(--line));
-  background: linear-gradient(135deg, color-mix(in srgb, var(--h-amber) 14%, var(--surface)), color-mix(in srgb, var(--h-rose) 10%, var(--surface)));
+  border: 1.5px solid color-mix(in srgb, var(--h-red) 45%, var(--line));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--h-red) 14%, var(--surface)), color-mix(in srgb, var(--h-wine) 10%, var(--surface)));
 }
-.say summary { gap: 10px; font-size: 19px; color: color-mix(in srgb, var(--h-coral) 40%, var(--ink)); }
+.say summary { gap: 10px; font-size: 19px; color: color-mix(in srgb, var(--h-scarlet) 40%, var(--ink)); }
 .say summary::before {
   content: "💬"; display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 12px;
-  background: color-mix(in srgb, var(--h-amber) 30%, var(--surface)); font-size: 19px;
+  background: color-mix(in srgb, var(--h-red) 30%, var(--surface)); font-size: 19px;
 }
 .say label { color: var(--ink); line-height: 1.55; }
 .say textarea { background: var(--surface); }
