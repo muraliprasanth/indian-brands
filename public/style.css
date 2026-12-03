@@ -1,25 +1,26 @@
-/* Indian Brands. Neutral stone palette, violet accent, system fonts only.
-   Every text/background pair below meets WCAG AA in both themes (checked with a script, see the commit).
+/* Indian Brands. Soothing sage and eucalyptus palette with warm sand, system fonts only.
+   Every text/background pair below meets WCAG AA in both themes (scripts/contrast check in the commit message).
    Light is the default; dark follows the device, or the switch in the header (theme.js) when one was chosen. */
 :root {
-  --bg: #f6f5f2;
-  --surface: #ffffff;
-  --surface-2: #efede8;
-  --ink: #1b1a17;
-  --ink-2: #55524b;
-  --placeholder: #6b675f;
-  --line: #e2dfd8;
-  --field-line: #8a867c;
-  --accent: #4a3aa8;
+  --bg: #f1f5f0;
+  --surface: #fcfdfb;
+  --surface-2: #e7eee5;
+  --ink: #1b2620;
+  --ink-2: #4a5a51;
+  --placeholder: #5f6f66;
+  --line: #d8e2d5;
+  --field-line: #7b8b81;
+  --accent: #2c6a5d;
   --on-accent: #ffffff;
-  --focus: #4a3aa8;
-  --i-bg: #ebe8fb; --i-ink: #33288a; --i-disc: #4a3aa8;
-  --f-bg: #fbe8ef; --f-ink: #861b44; --f-disc: #a3245a;
-  --w-bg: #e2eff8; --w-ink: #0b4a6e; --w-disc: #0d5f8c;
-  --u-bg: #ecebe7; --u-ink: #45423c; --u-disc: #6b675f;
+  --focus: #2c6a5d;
+  --glow-1: #d6eadf; --glow-2: #e9e4f3; --glow-3: #f5e9d8;
+  --i-bg: #e1f0e4; --i-ink: #1d5632; --i-disc: #2e7a49;
+  --f-bg: #f7e8e1; --f-ink: #7a321f; --f-disc: #a5452a;
+  --w-bg: #e1edf3; --w-ink: #1b4b63; --w-disc: #2d6c8c;
+  --u-bg: #eeebe3; --u-ink: #4d483c; --u-disc: #776f60;
   --on-disc: #ffffff;
-  --shadow: 0 1px 2px rgba(27, 26, 23, .05), 0 12px 32px -20px rgba(27, 26, 23, .28);
-  --radius: 18px;
+  --shadow: 0 1px 2px rgba(27, 38, 32, .05), 0 14px 34px -22px rgba(27, 38, 32, .30);
+  --radius: 20px;
   --display: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
   --body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Ubuntu, sans-serif;
   color-scheme: light;
@@ -27,45 +28,47 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #141311;
-    --surface: #1e1d1a;
-    --surface-2: #2a2825;
-    --ink: #f2f0ea;
-    --ink-2: #bdb9af;
-    --placeholder: #a29e94;
-    --line: #353330;
-    --field-line: #7d796f;
-    --accent: #b9afff;
-    --on-accent: #17123d;
-    --focus: #b9afff;
-    --i-bg: #2a2552; --i-ink: #d6d0ff; --i-disc: #b9afff;
-    --f-bg: #4a1a2c; --f-ink: #ffc4d7; --f-disc: #ff93b6;
-    --w-bg: #12344a; --w-ink: #b8e2ff; --w-disc: #80c8f3;
-    --u-bg: #312f2b; --u-ink: #dad6cd; --u-disc: #aca79d;
-    --on-disc: #141311;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 34px -22px rgba(0, 0, 0, .8);
+    --bg: #0f1614;
+    --surface: #17201d;
+    --surface-2: #213029;
+    --ink: #e8f0eb;
+    --ink-2: #a8b9b0;
+    --placeholder: #93a59b;
+    --line: #2b3a34;
+    --field-line: #6d8077;
+    --accent: #8fd0bd;
+    --on-accent: #0c2420;
+    --focus: #8fd0bd;
+    --glow-1: #16302a; --glow-2: #1f2034; --glow-3: #2a2418;
+    --i-bg: #1b3726; --i-ink: #bfe7cb; --i-disc: #7ecf99;
+    --f-bg: #3b221a; --f-ink: #f5c8b6; --f-disc: #eb9a7c;
+    --w-bg: #162e3a; --w-ink: #bfdfef; --w-disc: #86c2df;
+    --u-bg: #292823; --u-ink: #dcd7ca; --u-disc: #aca591;
+    --on-disc: #0f1614;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 36px -22px rgba(0, 0, 0, .85);
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #141311;
-  --surface: #1e1d1a;
-  --surface-2: #2a2825;
-  --ink: #f2f0ea;
-  --ink-2: #bdb9af;
-  --placeholder: #a29e94;
-  --line: #353330;
-  --field-line: #7d796f;
-  --accent: #b9afff;
-  --on-accent: #17123d;
-  --focus: #b9afff;
-  --i-bg: #2a2552; --i-ink: #d6d0ff; --i-disc: #b9afff;
-  --f-bg: #4a1a2c; --f-ink: #ffc4d7; --f-disc: #ff93b6;
-  --w-bg: #12344a; --w-ink: #b8e2ff; --w-disc: #80c8f3;
-  --u-bg: #312f2b; --u-ink: #dad6cd; --u-disc: #aca79d;
-  --on-disc: #141311;
-  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 34px -22px rgba(0, 0, 0, .8);
+  --bg: #0f1614;
+  --surface: #17201d;
+  --surface-2: #213029;
+  --ink: #e8f0eb;
+  --ink-2: #a8b9b0;
+  --placeholder: #93a59b;
+  --line: #2b3a34;
+  --field-line: #6d8077;
+  --accent: #8fd0bd;
+  --on-accent: #0c2420;
+  --focus: #8fd0bd;
+  --glow-1: #16302a; --glow-2: #1f2034; --glow-3: #2a2418;
+  --i-bg: #1b3726; --i-ink: #bfe7cb; --i-disc: #7ecf99;
+  --f-bg: #3b221a; --f-ink: #f5c8b6; --f-disc: #eb9a7c;
+  --w-bg: #162e3a; --w-ink: #bfdfef; --w-disc: #86c2df;
+  --u-bg: #292823; --u-ink: #dcd7ca; --u-disc: #aca591;
+  --on-disc: #0f1614;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 36px -22px rgba(0, 0, 0, .85);
   color-scheme: dark;
 }
 
@@ -74,7 +77,13 @@
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--bg);
+  background:
+    radial-gradient(900px 520px at 8% -8%, var(--glow-1), transparent 62%),
+    radial-gradient(760px 460px at 96% 2%, var(--glow-2), transparent 60%),
+    radial-gradient(700px 420px at 50% 38%, var(--glow-3), transparent 70%),
+    var(--bg);
+  background-repeat: no-repeat;
+  background-color: var(--bg);
   color: var(--ink);
   font: 400 17px/1.6 var(--body);
   overflow-wrap: break-word;
@@ -410,3 +419,52 @@ select {
 .say button:disabled { opacity: 0.7; cursor: wait; }
 .say .trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .say-status { margin: 0; min-height: 1.4em; font-size: 16px; }
+
+/* A day of everyday brands (home page). Chips search the brand; the dot shows its owner type. */
+.day { margin: 26px 0 0; }
+.day-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 14px; }
+.day-head h2 { font: 500 clamp(26px, 4vw, 34px)/1.15 var(--display); letter-spacing: -.01em; margin: 0; }
+.day-head p { margin: 0; color: var(--ink-2); font-size: 16px; }
+.day-key { display: flex; flex-wrap: wrap; gap: 6px 14px; list-style: none; margin: 0 0 14px; padding: 0; color: var(--ink-2); font-size: 15px; }
+.day-key li { display: inline-flex; align-items: center; gap: 7px; }
+.moments { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) { .moments { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1040px) { .moments { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.moment {
+  position: relative; background: color-mix(in srgb, var(--surface) 86%, transparent); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 16px 16px 18px; box-shadow: var(--shadow); overflow: hidden;
+}
+@supports (backdrop-filter: blur(6px)) { .moment { backdrop-filter: blur(6px); } }
+.moment h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 18px; font-weight: 650; }
+.moment .when { margin: 0 0 12px; color: var(--ink-2); font-size: 15px; }
+.micon {
+  display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; flex: none;
+  background: var(--surface-2); color: var(--accent);
+}
+.moment .chips { gap: 6px; }
+.moment .chip { font-size: 15px; padding: 6px 12px; min-height: 40px; gap: 7px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--u-disc); flex: none; }
+.dot.indian { background: var(--i-disc); }
+.dot.foreign { background: var(--f-disc); }
+.dot.widely_held { background: var(--w-disc); }
+.dot.unknown { background: var(--u-disc); }
+body.searching .day { display: none; }
+
+/* Richer surfaces */
+.searchbox { background: color-mix(in srgb, var(--surface) 92%, transparent); }
+.stats li { background: color-mix(in srgb, var(--surface) 88%, transparent); position: relative; overflow: hidden; }
+.stats li::after { content: ""; position: absolute; inset: auto 0 0 0; height: 3px; background: var(--accent); opacity: .55; }
+.stats li:nth-child(2)::after { background: var(--i-disc); }
+.stats li:nth-child(3)::after { background: var(--f-disc); }
+.stats li:nth-child(4)::after { background: var(--w-disc); }
+.panel { background: color-mix(in srgb, var(--surface) 90%, transparent); }
+h1 em { background: linear-gradient(100deg, var(--accent), var(--w-disc)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (forced-colors: active) { h1 em { color: CanvasText; background: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .card:hover { transform: translateY(-2px); }
+  .moment { animation: rise .4s cubic-bezier(.2, .7, .2, 1) both; }
+  .moment:nth-child(2) { animation-delay: .04s; } .moment:nth-child(3) { animation-delay: .08s; }
+  .moment:nth-child(4) { animation-delay: .12s; } .moment:nth-child(5) { animation-delay: .16s; }
+  .moment:nth-child(6) { animation-delay: .2s; } .moment:nth-child(7) { animation-delay: .24s; }
+  .moment:nth-child(8) { animation-delay: .28s; }
+}

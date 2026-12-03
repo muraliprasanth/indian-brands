@@ -442,6 +442,24 @@
     var own = {};
     rows.forEach(function (r) { own[r.ownership] = (own[r.ownership] || 0) + 1; });
     stats(rows.length, own, used);
+    dayChips(brands, byId);
+  }
+
+  /* "A day of everyday brands": each chip names a brand id. Fill in the brand's name and search term, and
+     colour its dot by the owner type. A chip whose brand is missing from the data is removed. */
+  function dayChips(brands, byId) {
+    var bById = {};
+    brands.forEach(function (b) { bById[b.id] = b; });
+    Array.prototype.forEach.call(document.querySelectorAll('#day button[data-id]'), function (btn) {
+      var b = bById[btn.getAttribute('data-id')];
+      var c = b && byId[b.company];
+      if (!c) { btn.parentNode.remove(); return; }
+      var dot = btn.querySelector('.dot');
+      btn.replaceChildren(dot, document.createTextNode(b.name.replace(/ \(.*\)$/, '')));
+      btn.setAttribute('data-q', b.name);
+      dot.className = 'dot ' + c.ownership;
+      btn.setAttribute('aria-label', b.name + ': ' + (OWN_LABEL[c.ownership] || c.ownership));
+    });
   }
 
   function getJson(path) {
@@ -485,14 +503,16 @@
     elResults.focus();
   });
   elClear.addEventListener('click', function () { setQuery(''); elQ.focus(); });
-  $('try').addEventListener('click', function (e) {
+  function trySearch(e) {
     var b = e.target.closest ? e.target.closest('button[data-q]') : null;
     if (!b) { return; }
     state.cat = ''; state.own = ''; state.mii = '';
     elCat.value = ''; elMii.value = ''; setOwn('');
     setQuery(b.getAttribute('data-q'));
     elResults.focus();
-  });
+  }
+  $('try').addEventListener('click', trySearch);
+  $('day').addEventListener('click', trySearch);
   elChips.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('.chip') : null;
     if (!b) { return; }

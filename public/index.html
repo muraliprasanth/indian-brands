@@ -6,8 +6,8 @@
 <title>Indian Brands: is this brand Indian?</title>
 <meta name="description" content="Search the brands Indians use every day, from toothbrush to cars, and see who owns each one, whether the owner is Indian, and whether it is made in India. Every row has a source.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f1f5f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1614" media="(prefers-color-scheme: dark)">
 <script src="theme.js"></script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -59,6 +59,61 @@
       <button type="button" data-q="Jaguar">Jaguar</button>
     </div>
     <ul class="stats" id="stats" aria-label="What the list holds"></ul>
+  </section>
+
+  <section class="day" id="day" aria-labelledby="day-title">
+    <div class="day-head">
+      <h2 id="day-title">A day of everyday brands</h2>
+      <p>From toothbrush to train ticket. Tap any brand to see who owns it.</p>
+    </div>
+    <ul class="day-key" aria-label="What the dots mean">
+      <li><span class="dot indian" aria-hidden="true"></span>Indian-owned</li>
+      <li><span class="dot widely_held" aria-hidden="true"></span>Indian, widely held</li>
+      <li><span class="dot foreign" aria-hidden="true"></span>Foreign-owned</li>
+      <li><span class="dot unknown" aria-hidden="true"></span>Don't know</li>
+    </ul>
+    <ol class="moments">
+    <li class="moment">
+      <h3><span class="micon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/></svg></span>Morning</h3>
+      <p class="when">Brush, wash, get ready</p>
+      <ul class="chips"><li><button type="button" class="chip" data-id="colgate"><span class="dot" aria-hidden="true"></span>Colgate</button></li><li><button type="button" class="chip" data-id="sensodyne"><span class="dot" aria-hidden="true"></span>Sensodyne</button></li><li><button type="button" class="chip" data-id="oral-b"><span class="dot" aria-hidden="true"></span>Oral-B</button></li><li><button type="button" class="chip" data-id="oracura"><span class="dot" aria-hidden="true"></span>Oracura</button></li><li><button type="button" class="chip" data-id="the-derma-co"><span class="dot" aria-hidden="true"></span>The Derma Co</button></li><li><button type="button" class="chip" data-id="adidas-fragrances"><span class="dot" aria-hidden="true"></span>Adidas fragrances</button></li><li><button type="button" class="chip" data-id="cipla"><span class="dot" aria-hidden="true"></span>Cipla</button></li></ul>
+    </li>
+    <li class="moment">
+      <h3><span class="micon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0ZM8 7c0-1.5 1-2 1-3M12 7c0-1.5 1-2 1-3M16 7c0-1.5 1-2 1-3"/></svg></span>Kitchen</h3>
+      <p class="when">Breakfast, protein, groceries</p>
+      <ul class="chips"><li><button type="button" class="chip" data-id="yogabar"><span class="dot" aria-hidden="true"></span>Yoga Bar</button></li><li><button type="button" class="chip" data-id="amul"><span class="dot" aria-hidden="true"></span>Amul</button></li><li><button type="button" class="chip" data-id="optimum-nutrition"><span class="dot" aria-hidden="true"></span>Optimum Nutrition</button></li><li><button type="button" class="chip" data-id="true-elements"><span class="dot" aria-hidden="true"></span>True Elements</button></li><li><button type="button" class="chip" data-id="daily-good"><span class="dot" aria-hidden="true"></span>Daily Good</button></li><li><button type="button" class="chip" data-id="relish"><span class="dot" aria-hidden="true"></span>Relish</button></li><li><button type="button" class="chip" data-id="licious"><span class="dot" aria-hidden="true"></span>Licious</button></li><li><button type="button" class="chip" data-id="paper-boat"><span class="dot" aria-hidden="true"></span>Paper Boat</button></li></ul>
+    </li>
+    <li class="moment">
+      <h3><span class="micon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 20.5a5 5 0 0 1-7-7l6-6a5 5 0 0 1 7 7ZM8.5 8.5l7 7"/></svg></span>Health</h3>
+      <p class="when">Supplements and medicines</p>
+      <ul class="chips"><li><button type="button" class="chip" data-id="wellbeing-nutrition"><span class="dot" aria-hidden="true"></span>Wellbeing Nutrition</button></li><li><button type="button" class="chip" data-id="neurobion"><span class="dot" aria-hidden="true"></span>Neurobion</button></li><li><button type="button" class="chip" data-id="apollo-pharmacy"><span class="dot" aria-hidden="true"></span>Apollo Pharmacy</button></li><li><button type="button" class="chip" data-id="tata-1mg"><span class="dot" aria-hidden="true"></span>Tata 1mg</button></li><li><button type="button" class="chip" data-id="aravind"><span class="dot" aria-hidden="true"></span>Aravind Eye Hospital</button></li><li><button type="button" class="chip" data-id="lenskart"><span class="dot" aria-hidden="true"></span>Lenskart</button></li></ul>
+    </li>
+    <li class="moment">
+      <h3><span class="micon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 6l2 4 2-1v12h8V9l2 1 2-4-4-3a4 4 0 0 1-8 0Z"/></svg></span>Getting dressed</h3>
+      <p class="when">Clothes, shoes, watch</p>
+      <ul class="chips"><li><button type="button" class="chip" data-id="zudio"><span class="dot" aria-hidden="true"></span>Zudio</button></li><li><button type="button" class="chip" data-id="max-fashion"><span class="dot" aria-hidden="true"></span>Max Fashion</button></li><li><button type="button" class="chip" data-id="easybuy"><span class="dot" aria-hidden="true"></span>Easybuy</button></li><li><button type="button" class="chip" data-id="allen-solly"><span class="dot" aria-hidden="true"></span>Allen Solly</button></li><li><button type="button" class="chip" data-id="peter-england"><span class="dot" aria-hidden="true"></span>Peter England</button></li><li><button type="button" class="chip" data-id="van-heusen-india"><span class="dot" aria-hidden="true"></span>Van Heusen (India)</button></li><li><button type="button" class="chip" data-id="indian-terrain"><span class="dot" aria-hidden="true"></span>Indian Terrain</button></li><li><button type="button" class="chip" data-id="basics-life"><span class="dot" aria-hidden="true"></span>Basics Life</button></li><li><button type="button" class="chip" data-id="handm"><span class="dot" aria-hidden="true"></span>H&amp;M</button></li><li><button type="button" class="chip" data-id="decathlon"><span class="dot" aria-hidden="true"></span>Decathlon</button></li><li><button type="button" class="chip" data-id="skechers"><span class="dot" aria-hidden="true"></span>Skechers</button></li><li><button type="button" class="chip" data-id="noise"><span class="dot" aria-hidden="true"></span>Noise</button></li></ul>
+    </li>
+    <li class="moment">
+      <h3><span class="micon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H4ZM2 19h20"/></svg></span>Work and study</h3>
+      <p class="when">Laptop, phone, tools</p>
+      <ul class="chips"><li><button type="button" class="chip" data-id="dell"><span class="dot" aria-hidden="true"></span>Dell</button></li><li><button type="button" class="chip" data-id="acer"><span class="dot" aria-hidden="true"></span>Acer</button></li><li><button type="button" class="chip" data-id="amd"><span class="dot" aria-hidden="true"></span>AMD</button></li><li><button type="button" class="chip" data-id="apple-iphone"><span class="dot" aria-hidden="true"></span>Apple iPhone</button></li><li><button type="button" class="chip" data-id="sony"><span class="dot" aria-hidden="true"></span>Sony</button></li><li><button type="button" class="chip" data-id="zebronics"><span class="dot" aria-hidden="true"></span>Zebronics</button></li><li><button type="button" class="chip" data-id="classmate"><span class="dot" aria-hidden="true"></span>Classmate</button></li><li><button type="button" class="chip" data-id="pentonic"><span class="dot" aria-hidden="true"></span>Pentonic</button></li><li><button type="button" class="chip" data-id="doms"><span class="dot" aria-hidden="true"></span>DOMS</button></li></ul>
+    </li>
+    <li class="moment">
+      <h3><span class="micon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17a2 2 0 1 0 0 .01M19 17a2 2 0 1 0 0 .01M7 17h10M5 17l3-7h6l3 7M9 10l1-3h3"/></svg></span>On the move</h3>
+      <p class="when">Bike, cabs, trains, buses</p>
+      <ul class="chips"><li><button type="button" class="chip" data-id="yamaha"><span class="dot" aria-hidden="true"></span>Yamaha</button></li><li><button type="button" class="chip" data-id="smk"><span class="dot" aria-hidden="true"></span>SMK</button></li><li><button type="button" class="chip" data-id="studds"><span class="dot" aria-hidden="true"></span>Studds</button></li><li><button type="button" class="chip" data-id="axor"><span class="dot" aria-hidden="true"></span>Axor</button></li><li><button type="button" class="chip" data-id="hero"><span class="dot" aria-hidden="true"></span>Hero</button></li><li><button type="button" class="chip" data-id="ola"><span class="dot" aria-hidden="true"></span>Ola</button></li><li><button type="button" class="chip" data-id="rapido"><span class="dot" aria-hidden="true"></span>Rapido</button></li><li><button type="button" class="chip" data-id="red-taxi"><span class="dot" aria-hidden="true"></span>Red Taxi</button></li><li><button type="button" class="chip" data-id="railone"><span class="dot" aria-hidden="true"></span>RailOne</button></li><li><button type="button" class="chip" data-id="redbus"><span class="dot" aria-hidden="true"></span>redBus</button></li><li><button type="button" class="chip" data-id="abhibus"><span class="dot" aria-hidden="true"></span>AbhiBus</button></li></ul>
+    </li>
+    <li class="moment">
+      <h3><span class="micon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></svg></span>Home</h3>
+      <p class="when">Cleaning, sleep, internet</p>
+      <ul class="chips"><li><button type="button" class="chip" data-id="godrej-fab"><span class="dot" aria-hidden="true"></span>Godrej Fab</button></li><li><button type="button" class="chip" data-id="domex"><span class="dot" aria-hidden="true"></span>Domex</button></li><li><button type="button" class="chip" data-id="wakefit"><span class="dot" aria-hidden="true"></span>Wakefit</button></li><li><button type="button" class="chip" data-id="airtel"><span class="dot" aria-hidden="true"></span>Airtel</button></li><li><button type="button" class="chip" data-id="jio"><span class="dot" aria-hidden="true"></span>Jio</button></li><li><button type="button" class="chip" data-id="act-fibernet"><span class="dot" aria-hidden="true"></span>ACT Fibernet</button></li><li><button type="button" class="chip" data-id="readylink"><span class="dot" aria-hidden="true"></span>Readylink</button></li></ul>
+    </li>
+    <li class="moment">
+      <h3><span class="micon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4ZM4 10h16M8 14h3"/></svg></span>Online</h3>
+      <p class="when">Shopping, paying, watching</p>
+      <ul class="chips"><li><button type="button" class="chip" data-id="amazon-india"><span class="dot" aria-hidden="true"></span>Amazon India</button></li><li><button type="button" class="chip" data-id="flipkart"><span class="dot" aria-hidden="true"></span>Flipkart</button></li><li><button type="button" class="chip" data-id="zepto"><span class="dot" aria-hidden="true"></span>Zepto</button></li><li><button type="button" class="chip" data-id="blinkit"><span class="dot" aria-hidden="true"></span>Blinkit</button></li><li><button type="button" class="chip" data-id="swiggy"><span class="dot" aria-hidden="true"></span>Swiggy</button></li><li><button type="button" class="chip" data-id="zomato"><span class="dot" aria-hidden="true"></span>Zomato</button></li><li><button type="button" class="chip" data-id="google-pay"><span class="dot" aria-hidden="true"></span>Google Pay</button></li><li><button type="button" class="chip" data-id="phonepe"><span class="dot" aria-hidden="true"></span>PhonePe</button></li><li><button type="button" class="chip" data-id="paytm"><span class="dot" aria-hidden="true"></span>Paytm</button></li><li><button type="button" class="chip" data-id="bhim"><span class="dot" aria-hidden="true"></span>BHIM</button></li><li><button type="button" class="chip" data-id="youtube"><span class="dot" aria-hidden="true"></span>YouTube</button></li><li><button type="button" class="chip" data-id="netflix"><span class="dot" aria-hidden="true"></span>Netflix</button></li><li><button type="button" class="chip" data-id="jiohotstar"><span class="dot" aria-hidden="true"></span>JioHotstar</button></li><li><button type="button" class="chip" data-id="chatgpt"><span class="dot" aria-hidden="true"></span>ChatGPT</button></li><li><button type="button" class="chip" data-id="claude"><span class="dot" aria-hidden="true"></span>Claude</button></li></ul>
+    </li>
+    </ol>
   </section>
 
   <details class="panel" id="browse">
