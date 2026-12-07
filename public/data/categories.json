@@ -16,6 +16,7 @@
 {"id": "ice-cream", "name": "Ice cream", "group": "Food and drink"},
 {"id": "alcohol", "name": "Beer and spirits", "group": "Food and drink"},
 {"id": "pharma-otc", "name": "Medicines and health", "group": "Health"},
+{"id": "supplements", "name": "Protein, vitamins and supplements", "group": "Health"},
 {"id": "apparel", "name": "Clothing", "group": "Clothing and accessories"},
 {"id": "footwear", "name": "Footwear", "group": "Clothing and accessories"},
 {"id": "sports-fitness", "name": "Sports and fitness gear", "group": "Clothing and accessories"},
