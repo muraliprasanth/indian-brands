@@ -23,6 +23,7 @@
 {"id": "bags-luggage", "name": "Bags and luggage", "group": "Clothing and accessories"},
 {"id": "watches-eyewear", "name": "Watches and eyewear", "group": "Clothing and accessories"},
 {"id": "jewellery", "name": "Jewellery", "group": "Clothing and accessories"},
+{"id": "toys", "name": "Toys and games", "group": "Home"},
 {"id": "stationery", "name": "Stationery", "group": "Home"},
 {"id": "appliances", "name": "Home appliances", "group": "Home"},
 {"id": "furniture", "name": "Furniture and mattresses", "group": "Home"},
